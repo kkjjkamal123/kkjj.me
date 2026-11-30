@@ -90,7 +90,7 @@ export default function About({ profile, repos }) {
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               I&apos;m a thermal engineer at ULOG3, working on thermal management and battery design for CubeSats,
-              and I write flight-control firmware for India&apos;s VEGA RISC-V board. Team ENTITY also reached
+              and I write flight-control firmware for India&apos;s VEGA RISC-V board. With Team ASUNAMA I reached
               the semifinals of ISRO’s IRoC-U 2026. Earlier: a metro-rail maintenance internship, a Top 40 finish in the Lam Research
               Challenge 2025 and a few hackathon wins.
             </p>

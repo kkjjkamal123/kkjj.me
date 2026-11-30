@@ -32,7 +32,7 @@ const LOG = [
   {
     year: '2026',
     title: 'IRoC-U semifinalist',
-    detail: 'Semifinalist at the ISRO Robotics Challenge – University (IRoC-U 2026) with Team ENTITY. Flight-control and autopilot firmware for India’s VEGA RISC-V board.',
+    detail: 'Semifinalist at the ISRO Robotics Challenge – University (IRoC-U 2026) with Team ASUNAMA. Flight-control and autopilot firmware for India’s VEGA RISC-V board.',
   },
   {
     year: '2026',
