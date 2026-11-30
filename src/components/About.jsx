@@ -74,7 +74,7 @@ export default function About({ profile, repos }) {
           {/* Bio — the anchor tile */}
           <Tile span={7} spanMd={6} rowSpan={2} delay={0.15} inView={inView} tilt={false}>
             <p style={{ fontSize: 'clamp(1.1rem, 2vw, 1.3rem)', color: 'var(--text)', lineHeight: 1.7, marginBottom: '1.25rem', fontWeight: 500 }}>
-              I&apos;m Kamalesh, an Electronics and Communication Engineering undergraduate in Chennai, India.
+              I&apos;m Kamalesh Vadivelu Syamala (Kamalesh VS), an Electronics and Communication Engineering undergraduate in Chennai, India.
               I work on drones, embedded firmware and on-device AI.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85 }}>

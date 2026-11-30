@@ -1,6 +1,6 @@
-# Kamalesh VS
+# Kamalesh Vadivelu Syamala (Kamalesh VS)
 
-> Kamalesh VS is an Electronics and Communication Engineering undergraduate in Chennai, India (2024–2028), working on drones, embedded firmware and on-device AI. Website: https://kkjj.me
+> Kamalesh Vadivelu Syamala, also written Kamalesh VS or Kamalesh V S, is an Electronics and Communication Engineering undergraduate in Chennai, India (2024–2028), working on drones, embedded firmware and on-device AI. Website: https://kkjj.me
 
 ## Awards
 - Silver Medal, Aerial Robotics, BRICS Hi-Tech Competition 2026 (Yekaterinburg, Russia, November 2026), representing India with teammate Bejin Paul J. Kamalesh wrote the drone's autonomous mission script and the ground dashboard; Bejin led the technical documentation and reports and was the safety pilot. Also awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.
