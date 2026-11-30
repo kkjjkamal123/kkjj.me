@@ -85,7 +85,7 @@ export default function About({ profile, repos }) {
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is my brand, started in 2025 before I joined ULOG3: the
-              name my teams compete under and the name on the apps I build. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than
+              name of the team I lead and the name on the apps I build. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than
               Arm&apos;s reference app on the same phone, and the fix behind it is merged into llama.cpp.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
