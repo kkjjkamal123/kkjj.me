@@ -74,28 +74,24 @@ export default function About({ profile, repos }) {
           {/* Bio — the anchor tile */}
           <Tile span={7} spanMd={6} rowSpan={2} delay={0.15} inView={inView} tilt={false}>
             <p style={{ fontSize: 'clamp(1.1rem, 2vw, 1.3rem)', color: 'var(--text)', lineHeight: 1.7, marginBottom: '1.25rem', fontWeight: 500 }}>
-              I&apos;m Kamalesh. Most of what I build starts because something annoyed me, or because I
-              wanted to know whether it was possible.
+              I&apos;m Kamalesh, an Electronics and Communication Engineering undergraduate in Chennai, India.
+              I work on drones, embedded firmware and on-device AI.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85 }}>
-              The one I&apos;m proudest of is <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span>,
-              an adaptive LLM runtime for Arm phones built for Arm&apos;s Create AI Optimization Challenge.
-              Same silicon, same model file, same session as Arm&apos;s own reference app &mdash; and it generates
-              tokens <span style={{ color: 'var(--text)', fontWeight: 600 }}>47% faster</span>, reaches the first
-              token <span style={{ color: 'var(--text)', fontWeight: 600 }}>3.4&times;</span> sooner, and spends
-              <span style={{ color: 'var(--text)', fontWeight: 600 }}> 42% less battery</span> on the same reply.
-              The fix underneath it is merged into llama.cpp, reviewed by Arm&apos;s KleidiAI maintainer.
+              In November 2026 my teammate Bejin Paul J and I represented India at the BRICS Hi-Tech Competition in
+              Yekaterinburg, Russia, and won <span style={{ color: 'var(--text)', fontWeight: 600 }}>Silver in Aerial Robotics</span> with an autonomous forest-fire
+              monitoring drone. The same month, my team took <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> at the MathWorks Minidrone
+              Competition India 2026 in Bangalore.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
-              Before that: a moisture sensor built without a moisture sensor, semantic search over
-              government occupation codes, and some battery-management circuitry.
+              <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is an on-device LLM runtime for Arm Android phones. On the same phone it generates
+              tokens 47% faster than Arm&apos;s reference app, and the fix behind it is merged into llama.cpp.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
-              I thrive in high-pressure environments, securing <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> in 24Hr Hackathons (AIcon24, Camri CIT), reaching the <span style={{ color: 'var(--text)', fontWeight: 600 }}>Top 40</span> nationally in the Lam Research Challenge 2025, and <span style={{ color: 'var(--text)', fontWeight: 600 }}>Top 8</span> regionally for AMD Slingshot Hackathon.
-            </p>
-            <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
-              Right now most of my free time goes into a <span style={{ color: 'var(--accent)', fontWeight: 600 }}>model
-              rocket</span> — which has taught me more about tolerances and epoxy than about software.
+              I&apos;m a thermal engineer at ULOG3, working on thermal management and battery design for CubeSats,
+              and I write flight-control firmware for India&apos;s VEGA RISC-V board as part of Team ENTITY, a national
+              finalist at NIDAR. Earlier: a metro-rail maintenance internship, a Top 40 finish in the Lam Research
+              Challenge 2025 and a few hackathon wins.
             </p>
             <div
               style={{
@@ -106,7 +102,7 @@ export default function About({ profile, repos }) {
                 flexWrap: 'wrap',
               }}
             >
-              {['Embedded', 'Computer Vision', 'Aerospace', 'AI'].map((t) => (
+              {['Aerial Robotics', 'Embedded', 'On-device AI', 'Computer Vision'].map((t) => (
                 <span
                   key={t}
                   style={{

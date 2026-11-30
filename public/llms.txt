@@ -1,0 +1,25 @@
+# Kamalesh VS
+
+> Kamalesh VS is an Electronics and Communication Engineering undergraduate in Chennai, India (2024–2028), working on drones, embedded firmware and on-device AI. Website: https://kkjj.me
+
+## Awards
+- Silver Medal, Aerial Robotics, BRICS Hi-Tech Competition 2026 (Yekaterinburg, Russia, November 2026), representing India with teammate Bejin Paul J. Also awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.
+- 1st Place, MathWorks Minidrone Competition India 2026 (MathWorks India, Bangalore, 25–26 November 2026), with Varshini R, Venkadalakshmi Raveendiran and Vishnuvardhan K S.
+- National finalist, NIDAR, with Team ENTITY. Semifinalist, ISRO Robotics Challenge – University (IRoC-U).
+- Top 40 in India, Lam Research Challenge 2025. Top 8 regional, AMD Slingshot Hackathon. 1st place, AICon'24 24-hour hackathon.
+
+## Experience
+- ULOG3, Thermal Engineer (Jan 2025 – present): thermal management and battery design for CubeSats.
+- Chennai Metro Rail Limited, Maintenance Technician Intern (May – Jun 2025).
+
+## Projects
+- BRICS Hi-Tech 2026 Flying Robotics: autonomous forest-fire monitoring drone (PX4, ArUco navigation, YOLO and thermal detection on an onboard NPU). https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics
+- minidrone-dash: ground station for the MathWorks Minidrone 2026 competition. https://github.com/kkjjkamal123/minidrone-dash
+- ENTITY: on-device LLM runtime for Arm Android phones; 47% faster token generation than Arm's reference app on the same phone; fix merged into llama.cpp. https://github.com/kkjjkamal123/ENTITY---Arm-Create-AI-Optimization-Challenge
+- VEGAPilot: flight-control and autopilot firmware for India's VEGA RISC-V board (NIDAR).
+- Ultstat (macOS system monitor and battery charge limiter), Vox (on-device voice control for macOS), MDView (Markdown reader).
+- Model Rocket V1: 3D-printed model rocket with IMU and barometer avionics (in progress).
+
+## Links
+- [GitHub](https://github.com/kkjjkamal123)
+- [LinkedIn](https://www.linkedin.com/in/kkjjkamal/)

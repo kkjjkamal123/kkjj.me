@@ -4,39 +4,59 @@ import { useAnimations } from './AnimationContext'
 import SplitReveal from './SplitReveal'
 import Orbs from './Orbs'
 import Tilt from './Tilt'
+import Gallery from './Gallery'
 
 // ── Edit this array to add/remove milestones — newest at the bottom ─────
-// Each entry: { year, title, detail }. Keep details to one or two lines.
+// Each entry: { year, title, detail, photos? }. Keep details to one or two lines.
 const LOG = [
-  {
-    year: '2006',
-    title: 'Established',
-    detail: 'Came online. Immediately started taking things apart to see how they worked.',
-  },
   {
     year: '2020',
     title: 'First commit',
-    detail: 'Joined GitHub and started shipping — web experiments, scripts and small tools.',
+    detail: 'Joined GitHub and started with web experiments, scripts and small tools.',
   },
   {
     year: '2024',
-    title: 'Hardware era',
-    detail: 'Moist-Reader: moisture sensing without a moisture sensor. C++, Arduino and a lot of solder.',
+    title: 'Engineering',
+    detail: 'Started a B.E. in Electronics and Communication Engineering. First hardware project: Moist-Reader, which measures soil moisture without a moisture sensor. 1st place at the AICon’24 24-hour hackathon.',
   },
   {
     year: '2025',
-    title: 'AI in the field',
-    detail: 'AI-powered semantic search over NCO-2015 occupation codes; a live bus-tracking interface.',
-  },
-  {
-    year: '2025',
-    title: 'Industry Experience',
-    detail: 'Maintenance Technician Intern at Chennai Rail Metro. Currently Thermal Engineer at ULOG3 doing R&D on CubeSat thermal management.',
+    title: 'Industry',
+    detail: 'Thermal Engineer at ULOG3 (CubeSat thermal and battery R&D, ongoing). Maintenance technician intern at Chennai Metro Rail. Top 40 in India at the Lam Research Challenge 2025.',
   },
   {
     year: '2026',
-    title: 'Beating the reference',
-    detail: 'ENTITY, an adaptive LLM runtime for Arm phones: 47% faster tokens than Arm’s own app on the same silicon, and the fix merged upstream into llama.cpp.',
+    title: 'ENTITY',
+    detail: 'An on-device LLM runtime for Arm Android phones: 47% faster token generation than Arm’s reference app on the same phone, with the fix merged into llama.cpp.',
+  },
+  {
+    year: '2026',
+    title: 'NIDAR finalist',
+    detail: 'Flight-control and autopilot firmware for India’s VEGA RISC-V board with Team ENTITY, national finalists at NIDAR. Semifinalist at the ISRO Robotics Challenge (IRoC-U).',
+  },
+  {
+    year: '2026',
+    title: 'Silver for India',
+    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia, with teammate Bejin Paul J. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
+    photos: [
+      { name: 'brics-flag', alt: 'Wrapped in the Indian flag at BRICS Hi-Tech 2026' },
+      { name: 'brics-podium', alt: 'Kamalesh VS and Bejin Paul J holding the Indian flag on the silver medal stage' },
+      { name: 'brics-medals', alt: 'With the silver medals beside the drone arena' },
+      { name: 'brics-drone', alt: 'With the drone in the marker-grid flight arena' },
+      { name: 'brics-hover', alt: 'The drone hovering over the marker grid during the mission' },
+      { name: 'brics-team', alt: 'With fellow competitors and the Indian flag at the BRICS Hi-Tech 2026 venue' },
+      { name: 'brics-presenting', alt: 'Presenting the drone’s sensors and navigation to the judges', wide: true },
+    ],
+  },
+  {
+    year: '2026',
+    title: 'National champion',
+    detail: '1st Place, MathWorks Minidrone Competition India 2026 (MathWorks India, Bangalore, 25–26 November). Model-based design and autonomous flight in MATLAB and Simulink.',
+    photos: [
+      { name: 'matlab-trophy', alt: 'Receiving the 1st place trophy at the MathWorks Minidrone Competition India 2026 finals' },
+      { name: 'matlab-fleet', alt: '1st place certificate and trophy with the competition drones' },
+      { name: 'matlab-team', alt: 'The team with their 1st place certificates at MathWorks India, Bangalore', wide: true },
+    ],
   },
   {
     year: 'NOW',
@@ -123,6 +143,7 @@ function LogRow({ item, index, inView, last, live }) {
             <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>
               {item.detail}
             </p>
+            {item.photos && <Gallery photos={item.photos} label={item.title} />}
           </div>
         </Tilt>
       </div>

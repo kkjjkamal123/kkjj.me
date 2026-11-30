@@ -6,24 +6,29 @@ import Orbs from './Orbs'
 
 const categories = [
   {
-    label: 'Languages & Web',
-    skills: ['Python', 'C++', 'JavaScript', 'HTML / CSS'],
+    label: 'Languages',
+    skills: ['C', 'C++', 'Python', 'Swift', 'Kotlin'],
     dir: 'normal',
+  },
+  {
+    label: 'UAV & Robotics',
+    skills: ['PX4', 'MAVLink', 'ROS', 'Gazebo', 'QGroundControl', 'MATLAB / Simulink', 'ArUco navigation', 'MuJoCo'],
+    dir: 'reverse',
   },
   {
     label: 'AI & Computer Vision',
-    skills: ['YOLOv8', 'OpenCV', 'PyTorch', 'INT8 Quantization', 'Supervision', 'Semantic Search'],
-    dir: 'reverse',
-  },
-  {
-    label: 'Embedded & Hardware',
-    skills: ['Raspberry Pi Series', 'Arduino Series', 'Jetson Series', 'KiCad', 'Flight Controllers'],
+    skills: ['YOLOv8 / YOLO11', 'OpenCV', 'PyTorch', 'ONNX / RKNN', 'INT8 Quantization', 'llama.cpp'],
     dir: 'normal',
   },
   {
-    label: 'Aerospace & Tools',
-    skills: ['Aerodynamics', 'Telemetry', 'Flight Dynamics', 'Git', 'Linux', 'OpenRocket', 'SolidWorks', 'Ansys Fluent'],
+    label: 'Embedded & Hardware',
+    skills: ['ESP32', 'STM32', 'Raspberry Pi 5', 'Orange Pi 5', 'Jetson', 'Cube Orange', 'VEGA RISC-V', 'KiCad'],
     dir: 'reverse',
+  },
+  {
+    label: 'CAD & Simulation',
+    skills: ['SolidWorks', 'Fusion 360', 'ANSYS Fluent', 'OpenRocket'],
+    dir: 'normal',
   },
 ]
 

@@ -7,13 +7,13 @@ import Orbs from './Orbs'
 import { useParallax, usePauseOffscreen, scrollToId } from '../lib/scroll'
 import { useAnimations } from './AnimationContext'
 
-const ROLES = ['EMBEDDED SYSTEMS', 'COMPUTER VISION', 'ARTIFICIAL INTELLIGENCE', 'AEROSPACE', 'ROBOTICS']
+const ROLES = ['AERIAL ROBOTICS', 'EMBEDDED SYSTEMS', 'ON-DEVICE AI', 'COMPUTER VISION', 'AEROSPACE']
 
 const DATA_STRIP = [
+  { value: 'Silver', label: 'BRICS Hi-Tech 2026 · Aerial Robotics' },
+  { value: '1st', label: 'MathWorks Minidrone India 2026' },
+  { value: '47%', label: 'Faster than Arm’s reference app · ENTITY' },
   { value: 'ECE', label: 'Undergrad · Chennai, India' },
-  { value: '05+', label: 'Disciplines · One builder' },
-  { value: '2006', label: 'Taking things apart since' },
-  { value: '2020', label: 'First commit' },
 ]
 
 const BRACKETS = [
@@ -256,9 +256,9 @@ export default function Hero({ ready = true }) {
             zIndex: 1,
           }}
         >
-          I build things that have to work outside the lab: an on-device LLM runtime that generates tokens
-          <span style={{ color: 'var(--text)', fontWeight: 600 }}> 47% faster than Arm&apos;s own reference app</span>,
-          thermal management for a CubeSat, and a model rocket with the avionics that ride in it.
+          I work on drones, embedded systems and on-device AI. In 2026 I won
+          <span style={{ color: 'var(--text)', fontWeight: 600 }}> Silver in Aerial Robotics at BRICS Hi-Tech</span> and
+          <span style={{ color: 'var(--text)', fontWeight: 600 }}> 1st place at the MathWorks Minidrone Competition India</span>.
         </m.p>
 
         <m.div
