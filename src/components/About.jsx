@@ -85,8 +85,11 @@ export default function About({ profile, repos }) {
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is my brand, started in 2025 before I joined ULOG3: the
-              name of the team I lead and the name on the apps I build. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than
-              Arm&apos;s reference app on the same phone, and the fix behind it is merged into llama.cpp.
+              name of the team I lead and the name on the apps I build. <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</strong>, the on-device LLM runtime
+              for Arm Android phones, generates tokens 47% faster than Arm&apos;s reference app on the same phone, and the fix
+              behind it is merged into llama.cpp. <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Bench</strong> is its standalone benchmark app,
+              <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Shield</strong> catches phishing and scams on the phone itself, and
+              <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Chat</strong> (now Vox, being renamed) is hands-free voice control for macOS.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               I&apos;m a thermal engineer at ULOG3, working on thermal management and battery design for CubeSats,

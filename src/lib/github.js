@@ -324,6 +324,9 @@ export const FALLBACK_REPOS = [
 // and fallback data alike. Once the description on GitHub is updated,
 // delete the entry here.
 export const DESCRIPTION_OVERRIDES = {
+  // Vox is being renamed ENTITY Chat; the repo keeps its old name for now.
+  Vox:
+    'ENTITY Chat (currently Vox): hands-free, on-device voice control for macOS. "Hey Vox" wake word, streaming commands, Spotify/YouTube/Music, messages, timers and an on-device LLM fallback.',
   // GitHub still says "Windows and Linux"; MDView 1.2 added a native macOS app.
   MDView:
     'A fast, offline desktop Markdown reader with full LaTeX, Mermaid and GitHub-flavoured rendering. macOS, Windows and Linux.',
@@ -345,8 +348,9 @@ export const PINNED_REPOS = [
   'BRICS-HiTech-2026-Flying-Robotics',
   'minidrone-dash',
   'ENTITY---Arm-Create-AI-Optimization-Challenge',
-  'Ultstat',
+  'ENTITY-Shield',
   'Vox',
+  'Ultstat',
   'MDView',
 ]
 
