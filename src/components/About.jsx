@@ -84,14 +84,14 @@ export default function About({ profile, repos }) {
               Minidrone Competition India 2026 in Bangalore.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
-              <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is my brand: the name my teams compete under and the
-              name on the apps I build. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than
+              <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is my brand, started in 2025 before I joined ULOG3: the
+              name my teams compete under and the name on the apps I build. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than
               Arm&apos;s reference app on the same phone, and the fix behind it is merged into llama.cpp.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               I&apos;m a thermal engineer at ULOG3, working on thermal management and battery design for CubeSats,
-              and I write flight-control firmware for India&apos;s VEGA RISC-V board as part of Team ENTITY, a national
-              finalist at NIDAR. Earlier: a metro-rail maintenance internship, a Top 40 finish in the Lam Research
+              and I write flight-control firmware for India&apos;s VEGA RISC-V board as part of Team ENTITY,
+              semifinalists at ISRO’s IRoC-U 2026. Earlier: a metro-rail maintenance internship, a Top 40 finish in the Lam Research
               Challenge 2025 and a few hackathon wins.
             </p>
             <div

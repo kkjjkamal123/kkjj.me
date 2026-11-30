@@ -21,18 +21,18 @@ const LOG = [
   },
   {
     year: '2025',
+    title: 'ENTITY',
+    detail: 'Started ENTITY, my brand and the name my teams compete under. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than Arm’s reference app on the same phone, with the fix merged into llama.cpp.',
+  },
+  {
+    year: '2025',
     title: 'Industry',
     detail: 'Thermal Engineer at ULOG3 (CubeSat thermal and battery R&D, ongoing). Maintenance technician intern at Chennai Metro Rail. Top 40 in India at the Lam Research Challenge 2025.',
   },
   {
     year: '2026',
-    title: 'ENTITY',
-    detail: 'ENTITY is my brand and the name my teams compete under. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than Arm’s reference app on the same phone, with the fix merged into llama.cpp.',
-  },
-  {
-    year: '2026',
-    title: 'NIDAR finalist',
-    detail: 'Flight-control and autopilot firmware for India’s VEGA RISC-V board with Team ENTITY, national finalists at NIDAR. Semifinalist at the ISRO Robotics Challenge (IRoC-U).',
+    title: 'IRoC-U semifinalist',
+    detail: 'Semifinalist at the ISRO Robotics Challenge – University (IRoC-U 2026) with Team ENTITY. Flight-control and autopilot firmware for India’s VEGA RISC-V board.',
   },
   {
     year: '2026',
