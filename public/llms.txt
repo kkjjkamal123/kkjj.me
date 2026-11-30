@@ -12,6 +12,9 @@
 - ULOG3, Thermal Engineer (Jan 2025 – present): thermal management and battery design for CubeSats.
 - Chennai Metro Rail Limited, Maintenance Technician Intern (May – Jun 2025).
 
+## Press
+- [India Wins 5 Medals at BRICS Hi-Tech Future Skills Competition 2026 in Yekaterinburg](https://www.linkedin.com/pulse/india-wins-5-medals-brics-hi-tech-future-skills-2026-including-f5pcc/) — Vineet Raj Kapoor, Virtualsoft News (LinkedIn), 26 Nov 2026. Names Kamalesh Vadivelu Syamala and Bejin Paul Josephin Paul Benjamin as India's Aerial Robotics silver medallists.
+
 ## Write-ups
 - [Autonomous fire-monitoring drone, BRICS Hi-Tech 2026](https://kkjj.me/brics-2026/): how the silver-medal drone works, test results and lessons.
 
