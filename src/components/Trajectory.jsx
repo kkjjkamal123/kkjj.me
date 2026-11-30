@@ -32,12 +32,12 @@ const LOG = [
   {
     year: '2026',
     title: 'IRoC-U semifinalist',
-    detail: 'Semifinalist at the ISRO Robotics Challenge – University (IRoC-U 2026) with Team ASUNAMA. Now working on NIDAR with Team ENTITY: flight-control and autopilot firmware for India’s VEGA RISC-V board.',
+    detail: 'Semifinalist at the ISRO Robotics Challenge – University (IRoC-U 2026) with Team ASUNAMA. Now leading Team ENTITY on NIDAR (flight-control and autopilot firmware for India’s VEGA RISC-V board) and Team AKATSUKI on a Caterpillar rover.',
   },
   {
     year: '2026',
     title: 'Silver for India',
-    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia, as Team ENTITY with teammate Bejin Paul J. I wrote the autonomous mission script and the ground dashboard. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
+    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia, leading Team ENTITY with teammate Bejin Paul J. I wrote the autonomous mission script and the ground dashboard. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
     links: [
       { href: '/brics-2026/', label: 'Read how the drone works' },
       { href: 'https://www.linkedin.com/pulse/india-wins-5-medals-brics-hi-tech-future-skills-2026-including-f5pcc/', label: 'Press: India wins 5 medals at BRICS Hi-Tech 2026' },
@@ -55,7 +55,7 @@ const LOG = [
   {
     year: '2026',
     title: 'National champion',
-    detail: '1st Place, MathWorks Minidrone Competition India 2026 (MathWorks India, Bangalore, 25–26 November). As Team ENTITY with Varshini R, Venkadalakshmi Raveendiran and Vishnuvardhan K S: a line-following drone built in MATLAB and Simulink. Vishnuvardhan and I built and simulated the Simulink blocks; I also wrote the simulation test tools and the ground dashboard, and was the safety pilot.',
+    detail: '1st Place, MathWorks Minidrone Competition India 2026 (MathWorks India, Bangalore, 25–26 November). Leading Team ENTITY with Varshini R, Venkadalakshmi Raveendiran and Vishnuvardhan K S: a line-following drone built in MATLAB and Simulink. Vishnuvardhan and I built and simulated the Simulink blocks; I also wrote the simulation test tools and the ground dashboard, and was the safety pilot.',
     photos: [
       { name: 'matlab-trophy', alt: 'Receiving the 1st place trophy at the MathWorks Minidrone Competition India 2026 finals' },
       { name: 'matlab-fleet', alt: '1st place certificate and trophy with the competition drones' },
