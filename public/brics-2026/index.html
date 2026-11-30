@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Autonomous Fire-Monitoring Drone · BRICS Hi-Tech 2026 · Kamalesh VS</title>
+<meta name="description" content="How Kamalesh VS and Bejin Paul J built an autonomous forest-fire monitoring drone that won Silver in Aerial Robotics for India at the BRICS Hi-Tech Competition 2026 in Yekaterinburg, Russia." />
+<meta name="author" content="Kamalesh VS" />
+<link rel="canonical" href="https://kkjj.me/brics-2026/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="kkjj.me" />
+<meta property="og:url" content="https://kkjj.me/brics-2026/" />
+<meta property="og:title" content="Autonomous fire-monitoring drone — Silver at BRICS Hi-Tech 2026" />
+<meta property="og:description" content="15 autonomous missions, waypoints within 0.09 m, thermal neural network at mAP@0.5 0.993, all on a GPS-denied indoor drone." />
+<meta property="og:image" content="https://kkjj.me/img/brics-podium.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#06080f" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Autonomous forest-fire monitoring drone — Silver Medal, Aerial Robotics, BRICS Hi-Tech Competition 2026",
+  "url": "https://kkjj.me/brics-2026/",
+  "image": "https://kkjj.me/img/brics-podium.jpg",
+  "datePublished": "2026-11-30",
+  "author": [
+    { "@type": "Person", "name": "Kamalesh VS", "url": "https://kkjj.me/", "sameAs": ["https://github.com/kkjjkamal123", "https://www.linkedin.com/in/kkjjkamal/"] },
+    { "@type": "Person", "name": "Bejin Paul J" }
+  ],
+  "about": ["Aerial robotics", "Autonomous UAV", "Thermal imaging", "Computer vision", "PX4", "BRICS Hi-Tech Competition 2026"],
+  "isBasedOn": "https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics"
+}
+</script>
+<script>
+  // Same theme choice as the main site (stored by its toggle).
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+</script>
+<style>
+  @font-face { font-family: 'Anton'; font-display: swap; src: url('/fonts/anton-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'General Sans'; font-weight: 400; font-display: swap; src: url('/fonts/general-sans-400.woff2') format('woff2'); }
+  @font-face { font-family: 'General Sans'; font-weight: 600; font-display: swap; src: url('/fonts/general-sans-600.woff2') format('woff2'); }
+
+  :root {
+    --bg: #06080f; --bg-2: #0b0e17; --text: #f2f4f8; --muted: #a2a7b6; --dim: #7a8092;
+    --accent: #4d84ff; --border: rgba(255,255,255,0.1); --pass: #34c27a; --part: #e0b04a;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f5fa; --bg-2: #e8ecf5; --text: #10131c; --muted: #4f5567; --dim: #5f6679;
+    --accent: #1d4ed8; --border: rgba(10,20,60,0.13); --pass: #157347; --part: #8a6100;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f3f5fa; --bg-2: #e8ecf5; --text: #10131c; --muted: #4f5567; --dim: #5f6679;
+      --accent: #1d4ed8; --border: rgba(10,20,60,0.13); --pass: #157347; --part: #8a6100;
+      color-scheme: light;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 'General Sans', system-ui, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+  nav { padding: 1.25rem 0; font-size: 0.9rem; }
+  nav a { text-decoration: none; }
+  header { padding: 2rem 0 1.5rem; border-bottom: 1px solid var(--border); }
+  .eyebrow { font: 600 0.72rem/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 400 clamp(2.2rem, 7vw, 3.6rem)/1.05 'Anton', 'Arial Narrow', sans-serif; text-transform: uppercase; margin: 0.8rem 0 1rem; letter-spacing: 0.01em; }
+  .lede { font-size: 1.15rem; color: var(--muted); margin: 0; }
+  .meta { margin-top: 1rem; font-size: 0.88rem; color: var(--dim); }
+  h2 { font: 400 1.7rem/1.15 'Anton', 'Arial Narrow', sans-serif; text-transform: uppercase; margin: 3rem 0 0.75rem; letter-spacing: 0.02em; }
+  h3 { font-size: 1.05rem; margin: 1.75rem 0 0.4rem; }
+  p, li { color: var(--muted); }
+  strong { color: var(--text); font-weight: 600; }
+  figure { margin: 1.75rem 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); }
+  figure.chart img { background: #fff; padding: 6px; }
+  figcaption { font-size: 0.85rem; color: var(--dim); margin-top: 0.5rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1.75rem 0; }
+  .stat { border: 1px solid var(--border); background: var(--bg-2); border-radius: 10px; padding: 0.9rem 1rem; }
+  .stat b { display: block; font: 400 1.7rem/1.1 'Anton', 'Arial Narrow', sans-serif; color: var(--accent); }
+  .stat span { font-size: 0.82rem; color: var(--dim); line-height: 1.4; display: block; margin-top: 0.3rem; }
+  .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--text); font-weight: 600; white-space: nowrap; }
+  td { color: var(--muted); }
+  .pass { color: var(--pass); font-weight: 600; white-space: nowrap; }
+  .part { color: var(--part); font-weight: 600; white-space: nowrap; }
+  ol li, ul li { margin: 0.35rem 0; }
+  footer { margin: 4rem 0 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--dim); }
+  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="/">← kkjj.me</a></nav>
+
+  <header>
+    <div class="eyebrow">Project write-up · November 2026</div>
+    <h1>An autonomous fire-monitoring drone</h1>
+    <p class="lede">At the BRICS Hi-Tech Competition 2026 in Yekaterinburg, Russia, my teammate Bejin Paul J and I represented India in Aerial Robotics and won the <strong>Silver Medal</strong>. This is how the drone works, what we measured, and what went wrong on the way.</p>
+    <p class="meta">Kamalesh VS · Code: <a href="https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics">BRICS-HiTech-2026-Flying-Robotics</a></p>
+  </header>
+
+  <figure>
+    <img src="/img/brics-podium.jpg" alt="The Aerial Robotics medal ceremony at BRICS Hi-Tech 2026, with Team India (Kamalesh VS and Bejin Paul J) holding the Indian flag on the silver step" width="1200" height="1600" style="max-height:620px;object-fit:cover;object-position:center 70%" />
+    <figcaption>The Aerial Robotics medal ceremony. Team India is on the left with the flag, on the silver step.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><b>15</b><span>complete autonomous missions, no manual piloting</span></div>
+    <div class="stat"><b>0.09 m</b><span>worst waypoint error across all 15 flights</span></div>
+    <div class="stat"><b>0.993</b><span>mAP@0.5 for campfires, thermal neural network</span></div>
+    <div class="stat"><b>23 ms</b><span>median detector time on the onboard NPU</span></div>
+  </div>
+
+  <h2>The task</h2>
+  <p>Teams of two had about 24 hours over three days to design, test, cost and defend a working drone. We chose <strong>Case 1: autonomous forest-fire monitoring</strong>. The drone had to:</p>
+  <ul>
+    <li>fly a predefined route on its own, indoors, with no GPS;</li>
+    <li>find a simulated campfire in <strong>thermal</strong> images with a neural network, at mAP@0.5 ≥ 0.85;</li>
+    <li>detect one extra object of our choice (we chose <strong>trees</strong>);</li>
+    <li>run all detection onboard at ≥ 10 frames per second for more than 90 % of the flight;</li>
+    <li>report each object's position to within 0.5 m on a live map, log every event, and fly home on command.</li>
+  </ul>
+  <p>We picked this case because the organisers' kit had exactly what it needed (two thermal cameras, heaters and artificial trees) and because it needed only one drone, which kept the crash risk low.</p>
+
+  <h2>The drone</h2>
+  <figure>
+    <img src="/brics-2026/drone.jpg" alt="Render of the SKYRIS TECHNIC 6S quadcopter with prop guards and onboard computer" width="661" height="328" />
+    <figcaption>The competition airframe, a SKYRIS TECHNIC 6S supplied by the organisers.</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <tr><th>Flight controller</th><td>PX4, with ROS Noetic and MAVROS on the companion computer</td></tr>
+    <tr><th>Computer</th><td>Orange Pi 5 Pro (Rockchip RK3588S, 6 TOPS NPU)</td></tr>
+    <tr><th>Cameras</th><td>Downward RGB camera, and a TR256i thermal camera (256 × 192, 25 Hz) on a mount we 3D-printed</td></tr>
+    <tr><th>Positioning</th><td>No GPS. Position comes from a 7.5 × 4.5 m floor map of 45 ArUco markers, fused with optical flow and a VL53L1X rangefinder</td></tr>
+    <tr><th>Safety</th><td>RC kill switch, geofence, battery, time and lost-position limits that all land the drone</td></tr>
+  </table></div>
+
+  <h2>How a mission runs</h2>
+  <ol>
+    <li>The operator presses <strong>Run mission</strong> in our ground dashboard. Pre-flight checks verify the geofence against the marker map actually loaded on the drone.</li>
+    <li>The drone takes off and flies a lawn-mower pattern over the field, with line spacing set from the thermal camera's field of view.</li>
+    <li>Every frame goes through the detectors on the NPU: a thermal network for campfires and heat sources, and an RGB network for the flame lamp and trees.</li>
+    <li>Each detection is projected from pixels to field coordinates using the drone's pose. A tracker only confirms an object after 4 hits, and merges hits within 1.2 m, so one fire becomes one map entry.</li>
+    <li>On a new fire, the drone raises an alarm, flies over it, descends to 1 m, hovers and takes RGB and thermal snapshots, then resumes the survey.</li>
+    <li>At the end, or when the operator presses <strong>Return home</strong>, it flies back, lands and writes a full report: path, events, timing and snapshots.</li>
+  </ol>
+
+  <figure>
+    <img src="/brics-2026/detection-map.jpg" alt="Detection map from the 11 November 23:07 flight showing the flown path, detections as dots and ten confirmed objects with 0.5 m circles" width="1400" height="856" loading="lazy" />
+    <figcaption>One real flight (11 Nov, 23:07): the flown path in blue, all 1,955 detections as dots, and the 10 confirmed objects with a 0.5 m circle around each.</figcaption>
+  </figure>
+
+  <h2>Detection</h2>
+  <p>The thermal camera sends a 256 × 384 frame: the top half is the picture and the bottom half is raw temperature. The stock camera driver garbled that raw half, so we wrote our own node that decodes it to real degrees Celsius and publishes it to ROS.</p>
+  <p>We trained YOLO11n models on frames from our own flights and converted them for the RK3588 NPU. On the NPU a detection takes about 40 ms instead of 205–228 ms on the CPU, with identical results. We measured the thermal model on <strong>328 frames from flights it never saw</strong> during training:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Class</th><th>Precision</th><th>Recall</th><th>mAP@0.5</th></tr>
+    <tr><td>Campfire</td><td>0.933</td><td>0.979</td><td><strong>0.993</strong></td></tr>
+    <tr><td>Flame lamp</td><td>0.936</td><td>0.861</td><td>0.979</td></tr>
+    <tr><td>Heat band on a tree</td><td>0.636</td><td>1.000</td><td>0.745</td></tr>
+    <tr><td>All classes</td><td>0.835</td><td>0.947</td><td><strong>0.905</strong></td></tr>
+  </table></div>
+  <figure>
+    <img src="/brics-2026/thermal-predictions.jpg" alt="Grid of held-out thermal frames with fire and flame detections and their confidence scores" width="1152" height="896" loading="lazy" />
+    <figcaption>Predictions on held-out thermal frames. Frames with no target should stay empty, and they do.</figcaption>
+  </figure>
+
+  <h2>Results</h2>
+  <p>We logged 61 mission starts on 10–11 November. 15 were complete autonomous missions (take-off, full route, detection, return, landing, report). The rest stopped on the ground or before the survey and were restarted. Against the seven required characteristics:</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Requirement</th><th>Measured</th><th></th></tr>
+    <tr><td>C1</td><td>Fly the route, every waypoint ≤ 0.25 m</td><td>15/15 flights, worst 0.09 m</td><td class="pass">Pass</td></tr>
+    <tr><td>C2</td><td>Thermal NN, mAP@0.5 ≥ 0.85</td><td>0.993 campfire, 0.905 all classes</td><td class="pass">Pass</td></tr>
+    <tr><td>C3</td><td>Extra object (trees)</td><td>3–5 trees mapped in all 4 tree flights</td><td class="pass">Pass</td></tr>
+    <tr><td>C4</td><td>≥ 10 FPS for &gt; 90 % of flight</td><td>RGB 100 %; thermal 94.8 % and 93.6 % in the final flights</td><td class="pass">Pass</td></tr>
+    <tr><td>C5</td><td>Position error ≤ 0.5 m</td><td>Repeat spread ≤ 0.28 m over 4 flights; ≤ 0.05 m in simulation</td><td class="part">Judged on site</td></tr>
+    <tr><td>C6</td><td>Live map within 2 s</td><td>0.7 s refresh, 81–109 ms link</td><td class="part">Judged on site</td></tr>
+    <tr><td>C7</td><td>Return on command, land ≤ 0.5 m from home</td><td>Landed 0.02–0.18 m from home in all 15 flights</td><td class="part">Judged on site</td></tr>
+  </table></div>
+  <p>C5–C7 met the threshold in our own data, but their final values were measured by the judges during the scored attempt (tape measure, screen recording, a live Return press), so we don't claim them as passed here.</p>
+
+  <figure class="chart">
+    <img src="/brics-2026/fps.png" alt="Bar chart of the share of airborne seconds at 10 FPS or more per flight for the RGB and thermal streams" width="1400" height="506" loading="lazy" />
+    <figcaption>Share of airborne seconds at ≥ 10 FPS, per flight. The thermal stream (orange) failed in seven flights until we fixed the camera driver (see below).</figcaption>
+  </figure>
+  <figure class="chart">
+    <img src="/brics-2026/repeatability.png" alt="Object positions reported in four flights on the arena map with 0.5 m circles around each mean position" width="1200" height="600" loading="lazy" />
+    <figcaption>The same objects reported across four independent flights. Every report is within 0.28 m of its mean.</figcaption>
+  </figure>
+
+  <h2>What went wrong</h2>
+  <p>Testing found ten defects. All were fixed, five of them re-verified in flight. The ones that taught us the most:</p>
+  <ul>
+    <li><strong>A placeholder flight area nearly hit the arena edge</strong> on our first mission; the pilot had to land it. Now the geofence is checked in code against the real marker map, and the mission refuses to start if they don't match.</li>
+    <li><strong>The organisers' map file disagreed with what we were told verbally</strong> (marker size and spacing). We switched to trusting the file.</li>
+    <li><strong>Red-and-white floor tape looked like fire</strong> to a simple colour detector. We removed it and relied on the trained models and real temperature.</li>
+    <li><strong>One heater became three fires</strong> on the map. The tracker now keeps one entry per physical source.</li>
+    <li><strong>The thermal stream dropped frames</strong> and failed the frame-rate requirement in seven flights. The logs showed the camera driver was the cause, not the detector; after the fix both streams passed.</li>
+    <li><strong>The pipeline started at 1.5 FPS.</strong> Moving models to the NPU, reading the full-rate camera topic and moving telemetry to a background thread took it past 13 FPS.</li>
+  </ul>
+
+  <h2>Beyond the drone</h2>
+  <p>The competition also scored the operator experience, an economic case and a final defence. We built a desktop dashboard that runs the whole workflow offline (mission control, live map, results and the judging checklist), a one-command pipeline from flight frames to an NPU-ready model, and an economic model with payback, ROI, NPV and IRR. All of it is in the <a href="https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics">project repository</a>.</p>
+
+  <div class="pair">
+    <figure><img src="/img/brics-drone-thumb.jpg" alt="The team with the drone in the marker-grid flight arena" width="420" height="560" loading="lazy" /></figure>
+    <figure><img src="/img/brics-presenting-thumb.jpg" alt="Presenting the drone's sensors and navigation to the judges" width="560" height="420" loading="lazy" style="aspect-ratio:3/4;object-fit:cover" /></figure>
+  </div>
+
+  <footer>
+    <p><strong>Team India, Aerial Robotics:</strong> Kamalesh VS and Bejin Paul J. Silver Medal, BRICS Hi-Tech Competition 2026, Yekaterinburg, 7–15 November 2026.</p>
+    <p>All numbers on this page come from the logs the drone wrote during the competition and from our Module B test report.</p>
+    <p><a href="/">← Back to kkjj.me</a> · <a href="https://github.com/kkjjkamal123">GitHub</a> · <a href="https://www.linkedin.com/in/kkjjkamal/">LinkedIn</a></p>
+  </footer>
+</div>
+</body>
+</html>

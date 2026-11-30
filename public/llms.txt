@@ -12,6 +12,9 @@
 - ULOG3, Thermal Engineer (Jan 2025 – present): thermal management and battery design for CubeSats.
 - Chennai Metro Rail Limited, Maintenance Technician Intern (May – Jun 2025).
 
+## Write-ups
+- [Autonomous fire-monitoring drone, BRICS Hi-Tech 2026](https://kkjj.me/brics-2026/): how the silver-medal drone works, test results and lessons.
+
 ## Projects
 - BRICS Hi-Tech 2026 Flying Robotics: autonomous forest-fire monitoring drone (PX4, ArUco navigation, YOLO and thermal detection on an onboard NPU). https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics
 - minidrone-dash: ground station for the MathWorks Minidrone 2026 competition. https://github.com/kkjjkamal123/minidrone-dash
