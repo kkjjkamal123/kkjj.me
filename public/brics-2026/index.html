@@ -94,7 +94,21 @@
   .part { color: var(--part); font-weight: 600; white-space: nowrap; }
   ol li, ul li { margin: 0.35rem 0; }
   footer { margin: 4rem 0 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--dim); }
-  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } body { font-size: 16px; } }
+  /* dashboard showcase: screenshot floating on an accent glow, tilted until hovered */
+  .shot { position: relative; margin: 2rem -1rem 1.75rem; padding: 2.25rem 1rem 1rem; perspective: 1600px; }
+  .shot::before { content: ""; position: absolute; inset: 0; border-radius: 22px; z-index: -1;
+    background: radial-gradient(70% 60% at 50% 35%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+                linear-gradient(180deg, var(--bg-2), transparent); border: 1px solid var(--border); }
+  .shot img { border-radius: 12px; border-color: rgba(255,255,255,0.14);
+    box-shadow: 0 30px 60px -18px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,0,0,0.4);
+    transform: rotateX(6deg) scale(0.98); transform-origin: 50% 100%; transition: transform 0.5s ease; }
+  .shot:hover img { transform: none; }
+  .shot figcaption { padding: 0 0.25rem; }
+  .detail { display: grid; grid-template-columns: 1.82fr 1.22fr; gap: 0.75rem; margin: 0 0 1.75rem; }
+  .detail figure { margin: 0; }
+  .detail img { box-shadow: 0 16px 30px -16px rgba(0,0,0,0.6); }
+  @media (prefers-reduced-motion: reduce) { .shot img { transform: none; transition: none; } }
+  @media (max-width: 560px) { .pair, .detail { grid-template-columns: 1fr; } .shot { margin: 1.5rem 0; padding: 1.25rem 0.5rem 0.75rem; } body { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -160,6 +174,23 @@
     <img src="/brics-2026/detection-map.jpg" alt="Detection map from the 11 November 23:07 flight showing the flown path, detections as dots and ten confirmed objects with 0.5 m circles" width="1400" height="856" loading="lazy" />
     <figcaption>One real flight (11 Nov, 23:07): the flown path in blue, all 1,955 detections as dots, and the 10 confirmed objects with a 0.5 m circle around each.</figcaption>
   </figure>
+
+  <h2 id="dashboard">The ground dashboard</h2>
+  <p>I wrote the desktop app the operator uses to run the drone. <strong>Mission Control</strong> starts a mission and shows it live, <strong>Flight Tests</strong> and <strong>Simulation</strong> are for trying changes safely, and <strong>Results</strong> opens any past run: its flight path over the marker map, every confirmed object with its position and confidence, and whether the detectors kept up. It also holds what we had to defend to the judges: the judging spec, the AI model, the economics and the documents. Every mission, simulation and test is saved; by the end it held 192 runs.</p>
+  <figure class="shot">
+    <img src="/brics-2026/dashboard.jpg" alt="The BRICS Dashboard desktop app on its Results page: a list of runs, a completed Case 1 fire survey with 9 objects, 56 s flight time, 18.1 m distance and 91% of time at 10 FPS or more, a flight-path map over the ArUco marker grid, a processing-rate chart and a table of confirmed objects" width="1800" height="1032" loading="lazy" />
+    <figcaption>The Results page for one test run (12 Nov, 12:49): 9 objects found and mapped, 18.1 m flown, thermal detection at 10 FPS or more for 91 % of the flight.</figcaption>
+  </figure>
+  <div class="detail">
+    <figure>
+      <img src="/brics-2026/dashboard-path.jpg" alt="Flight path in blue over the marker grid, with each confirmed fire and tree labelled with its coordinates and nearest marker" width="1000" height="550" loading="lazy" />
+      <figcaption>Flight path, with every fire and tree labelled at its measured position.</figcaption>
+    </figure>
+    <figure>
+      <img src="/brics-2026/dashboard-fps.jpg" alt="Processing rate over the flight for the thermal and RGB detectors, mostly above the dashed 10 FPS target line, mean 15.7 FPS" width="880" height="720" loading="lazy" />
+      <figcaption>Detector speed against the 10 FPS target (mean 15.7 FPS).</figcaption>
+    </figure>
+  </div>
 
   <h2>Detection</h2>
   <p>The thermal camera sends a 256 × 384 frame: the top half is the picture and the bottom half is raw temperature. The stock camera driver garbled that raw half, so we wrote our own node that decodes it to real degrees Celsius and publishes it to ROS.</p>
