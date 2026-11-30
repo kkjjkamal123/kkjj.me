@@ -37,7 +37,7 @@ const LOG = [
   {
     year: '2026',
     title: 'Silver for India',
-    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia, with teammate Bejin Paul J. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
+    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia, with teammate Bejin Paul J. I wrote the autonomous mission script and the ground dashboard. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
     link: { href: '/brics-2026/', label: 'Read how the drone works' },
     photos: [
       { name: 'brics-flag', alt: 'Wrapped in the Indian flag at BRICS Hi-Tech 2026' },

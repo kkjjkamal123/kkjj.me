@@ -3,7 +3,7 @@
 > Kamalesh VS is an Electronics and Communication Engineering undergraduate in Chennai, India (2024–2028), working on drones, embedded firmware and on-device AI. Website: https://kkjj.me
 
 ## Awards
-- Silver Medal, Aerial Robotics, BRICS Hi-Tech Competition 2026 (Yekaterinburg, Russia, November 2026), representing India with teammate Bejin Paul J. Also awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.
+- Silver Medal, Aerial Robotics, BRICS Hi-Tech Competition 2026 (Yekaterinburg, Russia, November 2026), representing India with teammate Bejin Paul J. Kamalesh wrote the drone's autonomous mission script and the ground dashboard. Also awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.
 - 1st Place, MathWorks Minidrone Competition India 2026 (MathWorks India, Bangalore, 25–26 November 2026), with Varshini R, Venkadalakshmi Raveendiran and Vishnuvardhan K S.
 - National finalist, NIDAR, with Team ENTITY. Semifinalist, ISRO Robotics Challenge – University (IRoC-U).
 - Top 40 in India, Lam Research Challenge 2025. Top 8 regional, AMD Slingshot Hackathon. 1st place, AICon'24 24-hour hackathon.
