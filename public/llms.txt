@@ -21,8 +21,8 @@
 ## Projects
 - BRICS Hi-Tech 2026 Flying Robotics: autonomous forest-fire monitoring drone (PX4, ArUco navigation, YOLO and thermal detection on an onboard NPU). https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics
 - minidrone-dash: ground station for the MathWorks Minidrone 2026 competition. https://github.com/kkjjkamal123/minidrone-dash
-- ENTITY: Kamalesh's brand since 2025 (started before he joined ULOG3), and the team name he competes under (BRICS Hi-Tech 2026, MathWorks Minidrone India 2026). Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than Arm's reference app on the same phone; fix merged into llama.cpp. https://github.com/kkjjkamal123/ENTITY---Arm-Create-AI-Optimization-Challenge
-- VEGAPilot: flight-control and autopilot firmware for India's VEGA RISC-V board.
+- ENTITY: Kamalesh's brand since 2025 (started before he joined ULOG3), and the team name he competes under (BRICS Hi-Tech 2026, MathWorks Minidrone India 2026, and NIDAR, in progress). Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than Arm's reference app on the same phone; fix merged into llama.cpp. https://github.com/kkjjkamal123/ENTITY---Arm-Create-AI-Optimization-Challenge
+- VEGAPilot: flight-control and autopilot firmware for India's VEGA RISC-V board, for NIDAR (in progress, with Team ENTITY).
 - Ultstat (macOS system monitor and battery charge limiter), Vox (on-device voice control for macOS), MDView (Markdown reader).
 - Model Rocket V1: 3D-printed model rocket with IMU and barometer avionics (in progress).
 
