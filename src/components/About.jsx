@@ -78,14 +78,15 @@ export default function About({ profile, repos }) {
               I work on drones, embedded firmware and on-device AI.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85 }}>
-              In November 2026 my teammate Bejin Paul J and I represented India at the BRICS Hi-Tech Competition in
-              Yekaterinburg, Russia, and won <span style={{ color: 'var(--text)', fontWeight: 600 }}>Silver in Aerial Robotics</span> with an autonomous forest-fire
-              monitoring drone. The same month, my team took <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> at the MathWorks Minidrone
-              Competition India 2026 in Bangalore.
+              In November 2026 my teammate Bejin Paul J and I represented India as Team ENTITY at the BRICS Hi-Tech
+              Competition in Yekaterinburg, Russia, and won <span style={{ color: 'var(--text)', fontWeight: 600 }}>Silver in Aerial Robotics</span> with an autonomous
+              forest-fire monitoring drone. A week later, Team ENTITY took <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> at the MathWorks
+              Minidrone Competition India 2026 in Bangalore.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
-              <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is an on-device LLM runtime for Arm Android phones. On the same phone it generates
-              tokens 47% faster than Arm&apos;s reference app, and the fix behind it is merged into llama.cpp.
+              <span style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY</span> is my brand: the name my teams compete under and the
+              name on the apps I build. Its on-device LLM runtime for Arm Android phones generates tokens 47% faster than
+              Arm&apos;s reference app on the same phone, and the fix behind it is merged into llama.cpp.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               I&apos;m a thermal engineer at ULOG3, working on thermal management and battery design for CubeSats,
