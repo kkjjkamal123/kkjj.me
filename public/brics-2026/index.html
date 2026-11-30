@@ -104,7 +104,7 @@
     <div class="eyebrow">Project write-up · November 2026</div>
     <h1>An autonomous fire-monitoring drone</h1>
     <p class="lede">At the BRICS Hi-Tech Competition 2026 in Yekaterinburg, Russia, my teammate Bejin Paul J and I represented India in Aerial Robotics and won the <strong>Silver Medal</strong>. This is how the drone works, what we measured, and what went wrong on the way.</p>
-    <p class="meta" style="color:var(--text)"><strong>My role:</strong> I wrote the autonomous mission script that flies the drone from take-off to landing, and the ground dashboard the operator uses to run it. Bejin Paul J led the technical documentation and reports.</p>
+    <p class="meta" style="color:var(--text)"><strong>My role:</strong> I wrote the autonomous mission script that flies the drone from take-off to landing, and the ground dashboard the operator uses to run it. Bejin Paul J led the technical documentation and reports, and was the safety pilot, ready to take over manually if anything failed.</p>
     <p class="meta">Kamalesh VS · Code: <a href="https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics">BRICS-HiTech-2026-Flying-Robotics</a></p>
   </header>
 
@@ -200,7 +200,7 @@
   <h2>What went wrong</h2>
   <p>Testing found ten defects. All were fixed, five of them re-verified in flight. The ones that taught us the most:</p>
   <ul>
-    <li><strong>A placeholder flight area nearly hit the arena edge</strong> on our first mission; the pilot had to land it. Now the geofence is checked in code against the real marker map, and the mission refuses to start if they don't match.</li>
+    <li><strong>A placeholder flight area nearly hit the arena edge</strong> on our first mission; Bejin, as safety pilot, took over and landed it. Now the geofence is checked in code against the real marker map, and the mission refuses to start if they don't match.</li>
     <li><strong>The organisers' map file disagreed with what we were told verbally</strong> (marker size and spacing). We switched to trusting the file.</li>
     <li><strong>Red-and-white floor tape looked like fire</strong> to a simple colour detector. We removed it and relied on the trained models and real temperature.</li>
     <li><strong>One heater became three fires</strong> on the map. The tracker now keeps one entry per physical source.</li>
@@ -217,7 +217,7 @@
   </div>
 
   <footer>
-    <p><strong>Team India, Aerial Robotics:</strong> Kamalesh VS (autonomous mission script, ground dashboard) and Bejin Paul J (technical documentation and reports). Silver Medal, BRICS Hi-Tech Competition 2026, Yekaterinburg, 7–15 November 2026.</p>
+    <p><strong>Team India, Aerial Robotics:</strong> Kamalesh VS (autonomous mission script, ground dashboard) and Bejin Paul J (technical documentation and reports, safety pilot). Silver Medal, BRICS Hi-Tech Competition 2026, Yekaterinburg, 7–15 November 2026.</p>
     <p>All numbers on this page come from the logs the drone wrote during the competition and from our Module B test report.</p>
     <p><a href="/">← Back to kkjj.me</a> · <a href="https://github.com/kkjjkamal123">GitHub</a> · <a href="https://www.linkedin.com/in/kkjjkamal/">LinkedIn</a></p>
   </footer>
