@@ -1,13 +1,13 @@
 import { useRef } from 'react'
 import { m, useInView } from 'framer-motion'
 import Orbs from './Orbs'
-import { E_MARK, BENCH_MARK, SHIELD_MARK } from '../lib/entity-marks'
+import { E_MARK, BENCH_MARK, SHIELD_MARK, CHAT_MARK, ACUITY_MARK } from '../lib/entity-marks'
 
 const APPS = [
   {
     name: 'ENTITY Chat',
     meta: 'Android · v3.7.1',
-    mark: 'e',
+    mark: 'chat',
     blurb: 'A fully offline LLM assistant that tunes itself to the phone’s Arm CPU.',
     proof: '47% faster than Arm’s reference app · fix merged into llama.cpp',
     href: 'https://kkjjkamal123.github.io/ENTITY-WEB/',
@@ -44,7 +44,7 @@ const APPS = [
     name: 'Acuity',
     by: true,
     meta: 'Python',
-    mark: 'e',
+    mark: 'acuity',
     blurb: 'An eye exam for multimodal AI: how small, dense or faint a document can get before a vision model stops reading it.',
     proof: 'Innodata AI Hackathon 2026',
     href: 'https://github.com/kkjjkamal123/acuity',
@@ -54,7 +54,7 @@ const APPS = [
 
 // The ENTITY E, one rect per pixel of the original icon. When `on` turns
 // true the pixels resolve along the diagonal, once (about 0.6 s).
-export function PixelE({ height = 120, on = true }) {
+export function PixelE({ height = 120, on = true, style }) {
   return (
     <svg
       className={`px-mark${on ? ' on' : ''}`}
@@ -64,7 +64,7 @@ export function PixelE({ height = 120, on = true }) {
       shapeRendering="crispEdges"
       fill="currentColor"
       aria-hidden="true"
-      style={{ display: 'block', flexShrink: 0 }}
+      style={{ display: 'block', flexShrink: 0, ...style }}
     >
       {E_MARK.cells.map(([x, y]) => (
         <rect key={`${x},${y}`} x={x} y={y} width="1" height="1" style={{ '--d': `${(x + y) * 22}ms` }} />
@@ -87,9 +87,7 @@ function AppIcon({ mark }) {
   }
   return (
     <span style={{ width: 52, height: 52, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text)' }}>
-      {mark === 'bench' ? <PathMark mark={BENCH_MARK} height={34} />
-        : mark === 'shield' ? <PathMark mark={SHIELD_MARK} height={32} />
-        : <PixelE height={30} />}
+      <PathMark mark={{ bench: BENCH_MARK, shield: SHIELD_MARK, chat: CHAT_MARK, acuity: ACUITY_MARK }[mark]} height={mark === 'acuity' ? 36 : 32} />
     </span>
   )
 }
@@ -145,27 +143,28 @@ export default function Entity() {
       <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>
         <p className="eyebrow" style={{ marginBottom: '2rem' }}>The brand · since 2025</p>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(1.25rem, 3vw, 2.5rem)', marginBottom: '2rem' }}>
-          <PixelE height={120} on={inView} />
-          <div style={{ minWidth: 0 }}>
-            <m.h2
-              initial={{ opacity: 0, y: 8 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: 0.45, ease: [0.23, 1, 0.32, 1] }}
-              style={{ fontSize: 'clamp(2.2rem, 7vw, 5rem)', fontWeight: 700, letterSpacing: '0.3em', lineHeight: 1, marginRight: '-0.3em' }}
-            >
-              ENTITY
-            </m.h2>
-            <m.p
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.4, delay: 0.6 }}
-              style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-dim)', marginTop: '0.9rem' }}
-            >
-              Chat · Bench · Shield · Voice · Acuity
-            </m.p>
-          </div>
-        </div>
+        {/* The lockup: the pixel E is the wordmark's first letter, NTITY sits on its middle. */}
+        <h2 style={{ '--h': 'clamp(84px, 13vw, 160px)', display: 'flex', alignItems: 'center', margin: 0 }}>
+          <span className="sr-only">ENTITY</span>
+          <PixelE on={inView} style={{ height: 'var(--h)', width: 'auto' }} />
+          <m.span
+            aria-hidden="true"
+            initial={{ opacity: 0, x: -6 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.4, delay: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            style={{ fontSize: 'calc(var(--h) * 0.5)', fontWeight: 700, letterSpacing: '0.3em', lineHeight: 1, marginLeft: '0.3em' }}
+          >
+            NTITY
+          </m.span>
+        </h2>
+        <m.p
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: 0.65 }}
+          style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-dim)', margin: '1.5rem 0 2rem' }}
+        >
+          Chat · Bench · Shield · Voice · Acuity
+        </m.p>
 
         <p style={{ maxWidth: '42rem', fontSize: '1.02rem', color: 'var(--text-muted)', lineHeight: 1.8, marginBottom: '2.5rem' }}>
           The name on the apps I build and on the team I lead. As Team ENTITY:{' '}
