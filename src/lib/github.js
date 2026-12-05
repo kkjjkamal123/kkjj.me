@@ -324,9 +324,14 @@ export const FALLBACK_REPOS = [
 // and fallback data alike. Once the description on GitHub is updated,
 // delete the entry here.
 export const DESCRIPTION_OVERRIDES = {
-  // Vox is being renamed ENTITY Chat; the repo keeps its old name for now.
+  // The app is ENTITY Chat; plain ENTITY is the brand. Repo names stay as they are.
+  'ENTITY---Arm-Create-AI-Optimization-Challenge':
+    'ENTITY Chat runs large language models "fully offline" on a phone and "Optimizes itself" to the device\'s Arm CPU.',
+  'ENTITY-WEB':
+    'Project site for ENTITY Chat - an optimized on-device LLM runtime for Arm Android phones. Animated explainers, live device leaderboard, evidence record.',
+  // Vox is being renamed ENTITY Voice; the repo keeps its old name for now.
   Vox:
-    'ENTITY Chat (currently Vox): hands-free, on-device voice control for macOS. "Hey Vox" wake word, streaming commands, Spotify/YouTube/Music, messages, timers and an on-device LLM fallback.',
+    'ENTITY Voice (currently Vox): hands-free, on-device voice control for macOS. "Hey Vox" wake word, streaming commands, Spotify/YouTube/Music, messages, timers and an on-device LLM fallback.',
   // GitHub still says "Windows and Linux"; MDView 1.2 added a native macOS app.
   MDView:
     'A fast, offline desktop Markdown reader with full LaTeX, Mermaid and GitHub-flavoured rendering. macOS, Windows and Linux.',

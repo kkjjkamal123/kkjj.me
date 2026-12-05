@@ -12,7 +12,7 @@ const ROLES = ['AERIAL ROBOTICS', 'EMBEDDED SYSTEMS', 'ON-DEVICE AI', 'COMPUTER 
 const DATA_STRIP = [
   { value: 'Silver', label: 'BRICS Hi-Tech 2026 · Aerial Robotics' },
   { value: '1st', label: 'MathWorks Minidrone India 2026' },
-  { value: '47%', label: 'Faster than Arm’s reference app · ENTITY' },
+  { value: '47%', label: 'Faster than Arm’s reference app · ENTITY Chat' },
   { value: 'ECE', label: 'Undergrad · Chennai, India' },
 ]
 
