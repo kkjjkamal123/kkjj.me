@@ -89,7 +89,7 @@ export default function About({ profile, repos }) {
               for Arm Android phones, generates tokens 47% faster than Arm&apos;s reference app on the same phone, and the fix
               behind it is merged into llama.cpp. <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Bench</strong> is its standalone benchmark app,
               <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Shield</strong> catches phishing and scams on the phone itself, and
-              <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Voice</strong> (now Vox, being renamed) is hands-free voice control for macOS.
+              <strong style={{ color: 'var(--text)', fontWeight: 600 }}>ENTITY Voice</strong> (now Vox, being renamed) is hands-free voice control for macOS. <strong style={{ color: 'var(--text)', fontWeight: 600 }}>Acuity</strong> by ENTITY tests where vision models stop reading documents.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>
               I&apos;m a thermal engineer at ULOG3, working on thermal management and battery design for CubeSats,

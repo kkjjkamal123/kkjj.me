@@ -26,6 +26,7 @@
   - ENTITY Bench: standalone Android benchmark app for ENTITY Chat, shipped in the same releases.
   - ENTITY Shield: on-device threat, phishing and scam detection for Arm Android phones (ExecuTorch detectors, isolated link sandbox, Llama 3.2 explanations in English and Hindi). Bharat AI-SoC Challenge 2026-27, PS3. https://github.com/kkjjkamal123/ENTITY-Shield
   - ENTITY Voice (currently named Vox, being renamed): hands-free, on-device voice control for macOS. https://github.com/kkjjkamal123/Vox
+  - Acuity by ENTITY: an eye exam for multimodal AI. Measures how small, dense or faint a document or chart can get before a vision model stops reading it, next to a human baseline on the same images. Innodata AI Hackathon 2026. https://github.com/kkjjkamal123/acuity
 - VEGAPilot: flight-control and autopilot firmware for India's VEGA RISC-V board, for NIDAR (in progress; Kamalesh leads Team ENTITY).
 - Caterpillar rover (in progress): Kamalesh leads Team AKATSUKI.
 - Ultstat (macOS system monitor and battery charge limiter) and MDView (Markdown reader).
