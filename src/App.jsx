@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import FeaturedRocket from './components/FeaturedRocket'
 import About from './components/About'
+import Entity from './components/Entity'
 import Trajectory from './components/Trajectory'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
@@ -43,6 +44,7 @@ export default function App() {
         <main id="main" tabIndex={-1} style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.6s ease' }}>
           <Hero ready={loaded} />
           <About profile={profile} repos={repos} />
+          <Entity />
           <Trajectory />
           <FeaturedRocket />
           <Projects profile={profile} repos={repos} live={live} />

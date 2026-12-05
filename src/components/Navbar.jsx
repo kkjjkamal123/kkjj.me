@@ -7,6 +7,7 @@ import { scrollToId } from '../lib/scroll'
 
 const links = [
   { label: 'About', href: '#about' },
+  { label: 'ENTITY', href: '#entity' },
   { label: 'Log', href: '#trajectory' },
   { label: 'Rocket', href: '#featured' },
   { label: 'Projects', href: '#projects' },
