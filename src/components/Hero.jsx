@@ -25,12 +25,57 @@ const BRACKETS = [
 
 const GLOW_SIZE = 760
 
+// The blueprint grid, drawn once into a canvas with its radial fade baked
+// in. As CSS (two gradient layers under a radial mask-image) it looked the
+// same, but the mask was re-applied on every scrolled frame, the hero's
+// biggest paint cost on CPU-rendered devices. Redrawn only on resize or a
+// theme change; geometry mirrors the old CSS exactly.
+function useBlueprintCanvas(ref) {
+  useEffect(() => {
+    const canvas = ref.current
+    if (!canvas) return
+    const draw = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const w = canvas.clientWidth, h = canvas.clientHeight
+      if (!w || !h) return
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+      const ctx = canvas.getContext('2d')
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, w, h)
+      // background-size: clamp(48px, 6vw, 84px)
+      const cell = Math.min(84, Math.max(48, window.innerWidth * 0.06))
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--grid-line').trim()
+      for (let x = 0; x < w; x += cell) ctx.fillRect(x, 0, 1, h)
+      for (let y = 0; y < h; y += cell) ctx.fillRect(0, y, w, 1)
+      // mask: radial-gradient(ellipse 80% 70% at 50% 42%, #000 25%, transparent 74%)
+      ctx.globalCompositeOperation = 'destination-in'
+      ctx.translate(w * 0.5, h * 0.42)
+      ctx.scale(w * 0.8, h * 0.7)
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+      g.addColorStop(0.25, '#000')
+      g.addColorStop(0.74, 'rgba(0,0,0,0)')
+      ctx.fillStyle = g
+      ctx.fillRect(-2, -2, 4, 4)
+      ctx.globalCompositeOperation = 'source-over'
+    }
+    draw()
+    const ro = new ResizeObserver(draw)
+    ro.observe(canvas)
+    const mo = new MutationObserver(draw)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => { ro.disconnect(); mo.disconnect() }
+  }, [ref])
+}
+
 // `ready` goes true when the preloader has finished wiping away. The
 // timed entrance below is held until then — otherwise the whole
 // choreography plays out behind an opaque curtain and the hero is
 // simply already there when the curtain lifts.
 export default function Hero({ ready = true }) {
   const sectionRef = useRef(null)
+  const gridCanvas = useRef(null)
+  useBlueprintCanvas(gridCanvas)
   const rectRef = useRef(null)
   const rafRef = useRef(0)
   const { animationsEnabled } = useAnimations()
@@ -115,7 +160,9 @@ export default function Hero({ ready = true }) {
         ]}
       />
 
-      <div ref={gridScroll} className="hero-blueprint" aria-hidden="true" />
+      <div ref={gridScroll} className="hero-blueprint" aria-hidden="true">
+        <canvas ref={gridCanvas} style={{ display: 'block', width: '100%', height: '100%' }} />
+      </div>
 
       {/* Cursor-reactive glow — a pre-painted layer that only translates */}
       <m.div

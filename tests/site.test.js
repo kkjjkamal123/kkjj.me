@@ -47,10 +47,15 @@ describe('rankRepos', () => {
   })
 
   it('applies description overrides without mutating the input', () => {
-    const [name, text] = Object.entries(DESCRIPTION_OVERRIDES)[0]
-    const input = [repo(name, { description: 'stale' })]
-    expect(rankRepos(input)[0].description).toBe(text)
-    expect(input[0].description).toBe('stale')
+    // The live list is often empty, so the test brings its own entry.
+    DESCRIPTION_OVERRIDES['override-probe'] = 'fresh'
+    try {
+      const input = [repo('override-probe', { description: 'stale' })]
+      expect(rankRepos(input)[0].description).toBe('fresh')
+      expect(input[0].description).toBe('stale')
+    } finally {
+      delete DESCRIPTION_OVERRIDES['override-probe']
+    }
   })
 })
 

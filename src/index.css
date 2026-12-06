@@ -84,6 +84,16 @@
   /* Inner surfaces that give the pane thickness */
   --glass-inset-top: rgba(255, 255, 255, 0.1);
   --glass-inset-bottom: rgba(0, 0, 0, 0.22);
+  /* The pane's top highlight and bottom shade, drawn as 1px background
+     lines. As inset box-shadows they looked the same but were re-rasterised
+     on every scrolled frame on CPU-rendered devices. */
+  --glass-lines:
+    linear-gradient(var(--glass-inset-top), var(--glass-inset-top)) top / 100% 1px no-repeat,
+    linear-gradient(var(--glass-inset-bottom), var(--glass-inset-bottom)) bottom / 100% 1px no-repeat;
+  /* Cast shadow under each pane. On this near-black page it changed 0.1%
+     of pixels yet was the costliest paint on the page, so dark has none;
+     the light theme, where it reads, keeps it. */
+  --glass-cast: none;
   --glass-blur: 22px;
   --glass-radius: 16px;
   --glass-radius-sm: 12px;
@@ -143,6 +153,10 @@
   --glass-edge-far: rgba(29, 78, 216, 0.18);
   --glass-inset-top: rgba(255, 255, 255, 0.9);
   --glass-inset-bottom: rgba(16, 24, 60, 0.07);
+  --glass-lines:
+    linear-gradient(var(--glass-inset-top), var(--glass-inset-top)) top / 100% 1px no-repeat,
+    linear-gradient(var(--glass-inset-bottom), var(--glass-inset-bottom)) bottom / 100% 1px no-repeat;
+  --glass-cast: var(--shadow-2);
 
   --shadow-1: 0 1px 2px rgba(16, 24, 60, 0.06);
   --shadow-2: 0 4px 16px rgba(16, 24, 60, 0.08), 0 1px 2px rgba(16, 24, 60, 0.04);
@@ -280,17 +294,14 @@ button {
   position: relative;
   /* Directional tint, not a flat wash — light reads as coming from the
      top-left, which is what gives the pane an orientation in space. */
-  background: linear-gradient(150deg, var(--glass-bg-strong) 0%, var(--glass-bg) 55%);
+  background: var(--glass-lines), linear-gradient(150deg, var(--glass-bg-strong) 0%, var(--glass-bg) 55%);
   backdrop-filter: blur(var(--glass-blur)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius);
-  /* Three stacked cues: cast shadow (sits above the page), inner top
-     highlight and inner bottom shade (the pane has thickness). */
-  box-shadow:
-    var(--shadow-2),
-    inset 0 1px 0 var(--glass-inset-top),
-    inset 0 -1px 0 var(--glass-inset-bottom);
+  /* Three cues: cast shadow (sits above the page), plus the inner top
+     highlight and bottom shade in --glass-lines (the pane has thickness). */
+  box-shadow: var(--glass-cast);
   isolation: isolate;
   /* Confine paint work to the pane so a hover on one card can't
      invalidate the rest of the section. */
@@ -316,11 +327,8 @@ button {
 }
 
 .glass-strong {
-  background: linear-gradient(150deg, var(--glass-bg-strong) 0%, var(--glass-bg-strong) 40%, var(--glass-bg) 100%);
-  box-shadow:
-    var(--shadow-3),
-    inset 0 1px 0 var(--glass-inset-top),
-    inset 0 -1px 0 var(--glass-inset-bottom);
+  background: var(--glass-lines), linear-gradient(150deg, var(--glass-bg-strong) 0%, var(--glass-bg-strong) 40%, var(--glass-bg) 100%);
+  box-shadow: var(--shadow-3);
 }
 
 .glass-sm {
@@ -336,7 +344,7 @@ button {
 @media (hover: hover) {
   .glass-hover:hover {
     transform: translateY(-4px);
-    background: var(--glass-bg-strong);
+    background: var(--glass-lines), var(--glass-bg-strong);
     border-color: rgba(77, 132, 255, 0.35);
     box-shadow: var(--shadow-3), var(--shadow-accent);
   }
@@ -499,12 +507,7 @@ button {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: clamp(48px, 6vw, 84px) clamp(48px, 6vw, 84px);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 25%, transparent 74%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 25%, transparent 74%);
+  /* Grid lines and fade are drawn into a canvas: see useBlueprintCanvas in Hero.jsx. */
 }
 
 /* ── Marquee ─────────────────────────────────────────────────── */
@@ -636,7 +639,7 @@ body.reduce-motion *::after {
    solid tint so panes stay readable rather than washing out. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: var(--card);
+    background: var(--glass-lines), var(--card);
   }
 
   [data-theme="light"] .glass {
