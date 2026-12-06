@@ -193,8 +193,11 @@ export default function Entity() {
       <Orbs items={[{ top: '-10%', right: '-12%', size: '40vw', color: 'var(--orb-1)', speed: 0.2 }]} />
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '2rem' }}>
-          <p className="eyebrow">The brand · since 2025</p>
+        <p className="eyebrow" style={{ marginBottom: '2rem' }}>The brand · since 2025</p>
+
+        {/* Replay sits right after the wordmark; wraps under it on narrow screens. */}
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 'clamp(1rem, 3vw, 2.5rem)' }}>
+          <EntityLockup on={inView} run={run} />
           {animationsEnabled && (
             <button
               type="button"
@@ -203,15 +206,13 @@ export default function Entity() {
               className="ent-replay"
               aria-label="Replay the ENTITY intro"
             >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
               </svg>
-              Replay
+              Replay intro
             </button>
           )}
         </div>
-
-        <EntityLockup on={inView} run={run} />
         <m.p
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
@@ -221,10 +222,9 @@ export default function Entity() {
           Chat · Bench · Shield · Voice · Acuity
         </m.p>
 
-        <p style={{ maxWidth: '42rem', fontSize: '1.02rem', color: 'var(--text-muted)', lineHeight: 1.8, marginBottom: '2.5rem' }}>
-          The name on the apps I build and on the team I lead. As Team ENTITY:{' '}
-          <span style={{ color: 'var(--text)', fontWeight: 600 }}>Silver</span> at BRICS Hi-Tech 2026 and{' '}
-          <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> at MathWorks Minidrone India 2026.
+        <p style={{ maxWidth: '38rem', fontSize: 'clamp(1.2rem, 2.2vw, 1.55rem)', fontWeight: 500, lineHeight: 1.45, color: 'var(--text-muted)', marginBottom: '2.5rem' }}>
+          We <span style={{ color: 'var(--text)' }}>create</span>, <span style={{ color: 'var(--text)' }}>optimize</span> and{' '}
+          <span style={{ color: 'var(--text)' }}>deliver</span> products that give their best straight out of the box.
         </p>
 
         <div className="bento">
