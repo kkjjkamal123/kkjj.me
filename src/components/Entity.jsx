@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { m, useInView } from 'framer-motion'
 import Orbs from './Orbs'
 import { useAnimations } from './AnimationContext'
@@ -68,7 +68,7 @@ const E_BOX = Array.from({ length: E_MARK.w * E_MARK.h }, (_, i) => {
 // Intro ("resolve"), once, when `on` first turns true: pixel noise in the
 // E's box settles into the E over five frames, then each letter of NTITY
 // scrambles and lands. Frames are written straight to the DOM, no renders.
-function EntityLockup({ on }) {
+function EntityLockup({ on, run }) {
   const { animationsEnabled } = useAnimations()
   const svgRef = useRef(null)
   const wordRef = useRef(null)
@@ -84,6 +84,7 @@ function EntityLockup({ on }) {
       letters.forEach((l, i) => { l.textContent = LETTERS[i]; l.style.opacity = 1; l.style.width = '' })
     }
     if (!animationsEnabled) return settle()
+    letters.forEach((l) => { l.style.opacity = 0 }) // hidden until its scramble, on a replay too
 
     const timers = []
     const at = (ms, fn) => timers.push(setTimeout(fn, ms))
@@ -97,9 +98,10 @@ function EntityLockup({ on }) {
       for (let k = 0; k < 6; k++) at(t + k * 45, () => { const pool = SCRAMBLE[LETTERS[i] === 'I' ? 'I' : 'wide']; l.style.opacity = 1; l.textContent = pool[(Math.random() * pool.length) | 0] })
       at(t + 6 * 45, () => { l.textContent = LETTERS[i]; l.style.width = '' })
     })
-    // Cleanup lands the final frame; clearing `played` lets StrictMode's re-run replay it.
+    // Cleanup lands the final frame; clearing `played` lets a replay (a new `run`)
+    // or StrictMode's re-run play it again.
     return () => { timers.forEach(clearTimeout); settle(); played.current = false }
-  }, [on, animationsEnabled])
+  }, [on, animationsEnabled, run])
 
   return (
     <h2 style={{ '--h': 'clamp(84px, 13vw, 160px)', display: 'flex', alignItems: 'center', margin: 0 }}>
@@ -183,15 +185,33 @@ function AppCard({ app, index, inView }) {
 export default function Entity() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.15 })
+  const { animationsEnabled } = useAnimations()
+  const [run, setRun] = useState(0)
 
   return (
     <section id="entity" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', background: 'var(--bg-2)', position: 'relative', overflow: 'hidden' }}>
       <Orbs items={[{ top: '-10%', right: '-12%', size: '40vw', color: 'var(--orb-1)', speed: 0.2 }]} />
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>
-        <p className="eyebrow" style={{ marginBottom: '2rem' }}>The brand · since 2025</p>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '2rem' }}>
+          <p className="eyebrow">The brand · since 2025</p>
+          {animationsEnabled && (
+            <button
+              type="button"
+              onClick={() => setRun((n) => n + 1)}
+              data-cursor="Replay"
+              className="ent-replay"
+              aria-label="Replay the ENTITY intro"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
+              </svg>
+              Replay
+            </button>
+          )}
+        </div>
 
-        <EntityLockup on={inView} />
+        <EntityLockup on={inView} run={run} />
         <m.p
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
