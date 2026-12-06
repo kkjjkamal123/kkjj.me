@@ -13,7 +13,7 @@ const PHRASES = [
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: '1px solid var(--border)' }}>
+    <footer>
       <div style={{ padding: '1.5rem 0', borderBottom: '1px solid var(--border)' }}>
         <Marquee duration={30}>
           {PHRASES.map((phrase, i) => (

@@ -8,7 +8,7 @@ export default function Orbs({ items = [], parallax = true }) {
   const { animationsEnabled } = useAnimations()
 
   return (
-    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
+    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflowX: 'clip', pointerEvents: 'none', zIndex: -1 }}>
       {items.map((o, i) => (
         <Orb key={i} {...o} parallax={parallax && animationsEnabled} />
       ))}

@@ -92,12 +92,11 @@ export default function FeaturedRocket() {
       style={{
         position: 'relative',
         padding: 'clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 8rem)',
-        background: 'var(--rocket-bg)',
-        overflow: 'hidden',
-        borderTop: '1px solid var(--border)',
-        borderBottom: '1px solid var(--border)',
+        overflowX: 'clip',
       }}
     >
+      {/* Below the glows (z -1), so a neighbour's glow isn't cut off by this section's backdrop. */}
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'var(--rocket-bg)', zIndex: -2, pointerEvents: 'none' }} />
       {animationsEnabled && <Stars />}
       <Orbs
         items={[

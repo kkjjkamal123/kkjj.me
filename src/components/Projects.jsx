@@ -92,7 +92,7 @@ export default function Projects({ profile, repos, live }) {
   const stars = totalStars(repos)
 
   return (
-    <section id="projects" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflow: 'hidden' }}>
+    <section id="projects" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflowX: 'clip' }}>
       <Orbs
         items={[
           { top: '8%', right: '-10%', size: '40vw', color: 'var(--orb-1)', speed: 0.2 },

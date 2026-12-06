@@ -149,7 +149,7 @@ export default function Hero({ ready = true }) {
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
-        overflow: 'hidden',
+        overflowX: 'clip',
         paddingTop: '64px',
       }}
     >
@@ -176,7 +176,7 @@ export default function Hero({ ready = true }) {
           x: glowTX,
           y: glowTY,
           pointerEvents: 'none',
-          zIndex: 0,
+          zIndex: -1,
           background: 'radial-gradient(circle closest-side, var(--accent-glow), transparent 100%)',
           willChange: 'transform',
         }}
@@ -374,7 +374,7 @@ export default function Hero({ ready = true }) {
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 0.58, duration: 0.6 }}
-        style={{ borderTop: '1px solid var(--border)', padding: '0.9rem 0', position: 'relative', zIndex: 1 }}
+        style={{ padding: '0.9rem 0', position: 'relative', zIndex: 1 }}
       >
         <Marquee duration={24}>
           {ROLES.map((r) => (

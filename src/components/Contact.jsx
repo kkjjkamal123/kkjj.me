@@ -43,7 +43,7 @@ export default function Contact() {
   const emailSocial = socials.find(s => s.name === 'Email')
 
   return (
-    <section id="contact" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflow: 'hidden' }}>
+    <section id="contact" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflowX: 'clip' }}>
       <Orbs
         items={[
           { top: '-5%', left: '10%', size: '44vw', color: 'var(--orb-1)', speed: 0.18 },

@@ -84,9 +84,8 @@ export default function Skills() {
   return (
     <section id="skills" ref={ref} className="cv-auto" style={{
       padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)',
-      background: 'var(--bg-2)',
       position: 'relative',
-      overflow: 'hidden',
+      overflowX: 'clip',
     }}>
       <Orbs
         items={[

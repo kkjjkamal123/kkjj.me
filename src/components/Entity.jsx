@@ -189,7 +189,7 @@ export default function Entity() {
   const [run, setRun] = useState(0)
 
   return (
-    <section id="entity" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', background: 'var(--bg-2)', position: 'relative', overflow: 'hidden' }}>
+    <section id="entity" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflowX: 'clip' }}>
       <Orbs items={[{ top: '-10%', right: '-12%', size: '40vw', color: 'var(--orb-1)', speed: 0.2 }]} />
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>

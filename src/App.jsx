@@ -41,6 +41,7 @@ export default function App() {
         {animationsEnabled && <Cursor />}
         {animationsEnabled && <ScrollProgress />}
         <Navbar />
+        <div className="page-clip">
         <main id="main" tabIndex={-1} style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.6s ease' }}>
           <Hero ready={loaded} />
           <About profile={profile} repos={repos} />
@@ -52,6 +53,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        </div>
       </MotionConfig>
     </LazyMotion>
   )

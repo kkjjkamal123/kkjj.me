@@ -65,7 +65,8 @@
   --surface-glass: rgba(255, 255, 255, 0.03);
   --nav-bg: rgba(6, 8, 15, 0.8);
   --menu-bg: rgba(6, 8, 15, 0.97);
-  --rocket-bg: linear-gradient(180deg, #06080f 0%, #0a1120 45%, #06080f 100%);
+  /* Starts and ends on --bg so the section has no edge. */
+  --rocket-bg: linear-gradient(180deg, var(--bg) 0%, #0a1120 45%, var(--bg) 100%);
   --telem-bg: rgba(8, 12, 22, 0.72);
   --telem-border: rgba(77, 132, 255, 0.28);
   --row-border: rgba(255, 255, 255, 0.05);
@@ -135,7 +136,7 @@
   --surface-glass: rgba(10, 20, 60, 0.04);
   --nav-bg: rgba(243, 245, 250, 0.82);
   --menu-bg: rgba(243, 245, 250, 0.97);
-  --rocket-bg: linear-gradient(180deg, #eaeef7 0%, #dfe6f5 45%, #eaeef7 100%);
+  --rocket-bg: linear-gradient(180deg, var(--bg) 0%, #dfe6f5 45%, var(--bg) 100%);
   --telem-bg: rgba(255, 255, 255, 0.85);
   --telem-border: rgba(29, 78, 216, 0.3);
   --row-border: rgba(0, 0, 0, 0.08);
@@ -208,6 +209,16 @@ html {
 
 /* The navbar is fixed and ~60px tall. Without this, a section landed by
    an anchor jump starts underneath it. */
+/* Seamless sections: every section sits on the page colour (a tinted
+   section fading at its edges cost ~2x the dropped frames on CPU-rendered
+   devices), the glows sit behind everything (Orbs.jsx, z-index -1) and
+   cross section boundaries, and .page-clip stops them adding scroll
+   length past the footer. */
+.page-clip {
+  overflow: hidden;
+  overflow: clip;
+}
+
 section[id],
 :target {
   scroll-margin-top: 84px;

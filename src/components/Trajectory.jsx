@@ -174,7 +174,7 @@ export default function Trajectory() {
   const { animationsEnabled } = useAnimations()
 
   return (
-    <section id="trajectory" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflow: 'hidden', background: 'var(--bg-2)' }}>
+    <section id="trajectory" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflowX: 'clip' }}>
       <Orbs
         items={[
           { top: '5%', left: '-8%', size: '38vw', color: 'var(--orb-2)', speed: 0.18 },

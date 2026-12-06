@@ -54,7 +54,7 @@ export default function About({ profile, repos }) {
   const years = new Date().getFullYear() - new Date(profile.created_at).getFullYear()
 
   return (
-    <section id="about" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflow: 'hidden' }}>
+    <section id="about" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflowX: 'clip' }}>
       <Orbs
         items={[
           { top: '10%', right: '-10%', size: '42vw', color: 'var(--orb-1)', speed: 0.2 },
