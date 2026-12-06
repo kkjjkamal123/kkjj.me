@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { m, useInView } from 'framer-motion'
 import Orbs from './Orbs'
+import { useAnimations } from './AnimationContext'
 import { E_MARK, BENCH_MARK, SHIELD_MARK, CHAT_MARK, ACUITY_MARK } from '../lib/entity-marks'
 
 const APPS = [
@@ -52,24 +53,71 @@ const APPS = [
   },
 ]
 
-// The ENTITY E, one rect per pixel of the original icon. When `on` turns
-// true the pixels resolve along the diagonal, once (about 0.6 s).
-export function PixelE({ height = 120, on = true, style }) {
+const LETTERS = 'NTITY'
+const NOISE_ON = [0.25, 0.45, 0.65, 0.85, 1]
+const NOISE_OFF = [0.35, 0.25, 0.14, 0.05, 0]
+// Scramble glyphs close in width to the letter they stand in for, so none spills over its slot.
+const SCRAMBLE = { I: 'I1!|', wide: 'ABDEFHKLNPRSUVXZ#' }
+const E_ON = new Set(E_MARK.cells.map(([x, y]) => `${x},${y}`))
+const E_BOX = Array.from({ length: E_MARK.w * E_MARK.h }, (_, i) => {
+  const x = i % E_MARK.w, y = (i / E_MARK.w) | 0
+  return { x, y, on: E_ON.has(`${x},${y}`) }
+})
+
+// The wordmark: the pixel E is its first letter, NTITY sits on its middle.
+// Intro ("resolve"), once, when `on` first turns true: pixel noise in the
+// E's box settles into the E over five frames, then each letter of NTITY
+// scrambles and lands. Frames are written straight to the DOM, no renders.
+function EntityLockup({ on }) {
+  const { animationsEnabled } = useAnimations()
+  const svgRef = useRef(null)
+  const wordRef = useRef(null)
+  const played = useRef(false)
+
+  useEffect(() => {
+    if (!on || played.current) return
+    played.current = true
+    const rects = [...svgRef.current.children]
+    const letters = [...wordRef.current.children]
+    const settle = () => {
+      rects.forEach((r, i) => { r.style.opacity = E_BOX[i].on ? 1 : 0 })
+      letters.forEach((l, i) => { l.textContent = LETTERS[i]; l.style.opacity = 1; l.style.width = '' })
+    }
+    if (!animationsEnabled) return settle()
+
+    const timers = []
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms))
+    NOISE_ON.forEach((p, f) => at(150 + f * 75, () => {
+      rects.forEach((r, i) => { r.style.opacity = Math.random() < (E_BOX[i].on ? p : NOISE_OFF[f]) ? 1 : 0 })
+    }))
+    // Pin each letter's width so the scramble can't shift the ones after it.
+    letters.forEach((l) => { l.style.width = `${l.getBoundingClientRect().width}px` })
+    letters.forEach((l, i) => {
+      const t = 150 + NOISE_ON.length * 75 + i * 70
+      for (let k = 0; k < 6; k++) at(t + k * 45, () => { const pool = SCRAMBLE[LETTERS[i] === 'I' ? 'I' : 'wide']; l.style.opacity = 1; l.textContent = pool[(Math.random() * pool.length) | 0] })
+      at(t + 6 * 45, () => { l.textContent = LETTERS[i]; l.style.width = '' })
+    })
+    // Cleanup lands the final frame; clearing `played` lets StrictMode's re-run replay it.
+    return () => { timers.forEach(clearTimeout); settle(); played.current = false }
+  }, [on, animationsEnabled])
+
   return (
-    <svg
-      className={`px-mark${on ? ' on' : ''}`}
-      viewBox={`0 0 ${E_MARK.w} ${E_MARK.h}`}
-      height={height}
-      width={(height * E_MARK.w) / E_MARK.h}
-      shapeRendering="crispEdges"
-      fill="currentColor"
-      aria-hidden="true"
-      style={{ display: 'block', flexShrink: 0, ...style }}
-    >
-      {E_MARK.cells.map(([x, y]) => (
-        <rect key={`${x},${y}`} x={x} y={y} width="1" height="1" style={{ '--d': `${(x + y) * 22}ms` }} />
-      ))}
-    </svg>
+    <h2 style={{ '--h': 'clamp(84px, 13vw, 160px)', display: 'flex', alignItems: 'center', margin: 0 }}>
+      <span className="sr-only">ENTITY</span>
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${E_MARK.w} ${E_MARK.h}`}
+        shapeRendering="crispEdges"
+        fill="currentColor"
+        aria-hidden="true"
+        style={{ display: 'block', flexShrink: 0, height: 'var(--h)', width: 'auto' }}
+      >
+        {E_BOX.map(({ x, y }) => <rect key={`${x},${y}`} x={x} y={y} width="1" height="1" style={{ opacity: 0 }} />)}
+      </svg>
+      <span ref={wordRef} aria-hidden="true" style={{ display: 'inline-flex', fontSize: 'calc(var(--h) * 0.5)', fontWeight: 700, letterSpacing: '0.3em', lineHeight: 1, marginLeft: '0.3em' }}>
+        {[...LETTERS].map((c, i) => <span key={i} style={{ display: 'inline-block', textAlign: 'center', opacity: 0 }}>{c}</span>)}
+      </span>
+    </h2>
   )
 }
 
@@ -143,20 +191,7 @@ export default function Entity() {
       <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>
         <p className="eyebrow" style={{ marginBottom: '2rem' }}>The brand · since 2025</p>
 
-        {/* The lockup: the pixel E is the wordmark's first letter, NTITY sits on its middle. */}
-        <h2 style={{ '--h': 'clamp(84px, 13vw, 160px)', display: 'flex', alignItems: 'center', margin: 0 }}>
-          <span className="sr-only">ENTITY</span>
-          <PixelE on={inView} style={{ height: 'var(--h)', width: 'auto' }} />
-          <m.span
-            aria-hidden="true"
-            initial={{ opacity: 0, x: -6 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.4, delay: 0.5, ease: [0.23, 1, 0.32, 1] }}
-            style={{ fontSize: 'calc(var(--h) * 0.5)', fontWeight: 700, letterSpacing: '0.3em', lineHeight: 1, marginLeft: '0.3em' }}
-          >
-            NTITY
-          </m.span>
-        </h2>
+        <EntityLockup on={inView} />
         <m.p
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
