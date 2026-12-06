@@ -37,7 +37,7 @@ const LOG = [
   {
     year: '2026',
     title: 'Silver for India',
-    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia, leading Team ENTITY with teammate Bejin Paul J. I wrote the autonomous mission script and the ground dashboard. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
+    detail: 'Silver Medal in Aerial Robotics at the BRICS Hi-Tech Competition 2026 in Russia (2nd internationally, 1st in India’s national ranking), leading Team ENTITY with teammate Bejin Paul J. I wrote the autonomous mission script and the ground dashboard. Awarded the BRICS Hi-Tech Skills Passport and Badge of Honour.',
     links: [
       { href: '/brics-2026/', label: 'Read how the drone works' },
       { href: 'https://www.linkedin.com/pulse/india-wins-5-medals-brics-hi-tech-future-skills-2026-including-f5pcc/', label: 'Press: India wins 5 medals at BRICS Hi-Tech 2026' },

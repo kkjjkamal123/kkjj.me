@@ -16,7 +16,7 @@ const APPS = [
   },
   {
     name: 'ENTITY Bench',
-    meta: 'Android · v2.2.1',
+    meta: 'Android · v2.2.2',
     mark: 'bench',
     blurb: 'The same three-arm ablation as a standalone tool, so any arm64 phone can reproduce the results.',
     proof: 'Results stay on the phone; sharing is opt-in',
@@ -25,10 +25,10 @@ const APPS = [
   },
   {
     name: 'ENTITY Shield',
-    meta: 'Android',
+    meta: 'Android · v0.5.4 beta',
     mark: 'shield',
     blurb: 'Phishing, scam and threat detection that runs on the phone, with an isolated link sandbox.',
-    proof: 'Bharat AI-SoC Challenge 2026–27',
+    proof: '96.7% accuracy on 1,200 unseen SMS · 93% of live phishing sites caught',
     href: 'https://github.com/kkjjkamal123/ENTITY-Shield',
     span: 4, spanMd: 3,
   },

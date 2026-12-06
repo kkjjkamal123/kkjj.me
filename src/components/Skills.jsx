@@ -7,22 +7,22 @@ import Orbs from './Orbs'
 const categories = [
   {
     label: 'Languages',
-    skills: ['C', 'C++', 'Python', 'Swift', 'Kotlin'],
+    skills: ['C', 'C++', 'Python', 'Swift', 'Kotlin', 'MATLAB', 'TypeScript'],
     dir: 'normal',
   },
   {
     label: 'UAV & Robotics',
-    skills: ['PX4', 'MAVLink', 'ROS', 'Gazebo', 'QGroundControl', 'MATLAB / Simulink', 'ArUco navigation', 'MuJoCo'],
+    skills: ['PX4', 'ArduPilot', 'MAVLink', 'ROS', 'Gazebo', 'QGroundControl', 'Mission Planner', 'MATLAB / Simulink', 'ArUco / optical-flow navigation', 'MuJoCo'],
     dir: 'reverse',
   },
   {
     label: 'AI & Computer Vision',
-    skills: ['YOLOv8 / YOLO11', 'OpenCV', 'PyTorch', 'ONNX / RKNN', 'INT8 Quantization', 'llama.cpp'],
+    skills: ['YOLOv8 / YOLO11', 'OpenCV', 'PyTorch', 'ExecuTorch', 'ONNX / RKNN', 'INT8 Quantization', 'llama.cpp'],
     dir: 'normal',
   },
   {
     label: 'Embedded & Hardware',
-    skills: ['ESP32', 'STM32', 'Raspberry Pi 5', 'Orange Pi 5', 'Jetson', 'Cube Orange', 'VEGA RISC-V', 'KiCad'],
+    skills: ['ESP32', 'STM32', 'Raspberry Pi 5', 'Orange Pi 5', 'Jetson', 'Cube Orange', 'VEGA RISC-V', 'KiCad', 'Altium'],
     dir: 'reverse',
   },
   {

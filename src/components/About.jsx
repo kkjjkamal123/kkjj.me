@@ -79,8 +79,8 @@ export default function About({ profile, repos }) {
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85 }}>
               In November 2026 my teammate Bejin Paul J and I represented India as Team ENTITY at the BRICS Hi-Tech
-              Competition in Yekaterinburg, Russia, and won <span style={{ color: 'var(--text)', fontWeight: 600 }}>Silver in Aerial Robotics</span> with an autonomous
-              forest-fire monitoring drone. A week later, Team ENTITY took <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> at the MathWorks
+              Competition in Yekaterinburg, Russia, and won <span style={{ color: 'var(--text)', fontWeight: 600 }}>Silver in Aerial Robotics</span>, and 1st place in India&apos;s national ranking,
+              with an autonomous forest-fire monitoring drone. A week later, Team ENTITY took <span style={{ color: 'var(--text)', fontWeight: 600 }}>1st place</span> at the MathWorks
               Minidrone Competition India 2026 in Bangalore.
             </p>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.85, marginTop: '1rem' }}>

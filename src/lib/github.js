@@ -109,7 +109,7 @@ export const FALLBACK_REPOS = [
   },
   {
     "name": "ENTITY---Arm-Create-AI-Optimization-Challenge",
-    "description": "ENTITY runs large language models \"fully offline\" on a phone and \"Optimizes itself\" to the device's Arm CPU.",
+    "description": "ENTITY Chat runs large language models \"fully offline\" on a phone and \"Optimizes itself\" to the device's Arm CPU.",
     "language": "Kotlin",
     "stargazers_count": 1,
     "html_url": "https://github.com/kkjjkamal123/ENTITY---Arm-Create-AI-Optimization-Challenge",
@@ -129,7 +129,7 @@ export const FALLBACK_REPOS = [
   },
   {
     "name": "ENTITY-WEB",
-    "description": "Project site for ENTITY - an optimized on-device LLM runtime for Arm Android phones. Animated explainers, live device leaderboard, evidence record.",
+    "description": "Project site for ENTITY Chat - an optimized on-device LLM runtime for Arm Android phones. Animated explainers, live device leaderboard, evidence record.",
     "language": "Astro",
     "stargazers_count": 0,
     "html_url": "https://github.com/kkjjkamal123/ENTITY-WEB",
@@ -179,7 +179,7 @@ export const FALLBACK_REPOS = [
   },
   {
     "name": "MDView",
-    "description": "A fast, offline desktop Markdown reader with full LaTeX, Mermaid and GitHub-flavoured rendering. Windows and Linux.",
+    "description": "A fast, offline desktop Markdown reader with full LaTeX, Mermaid and GitHub-flavoured rendering. macOS, Windows and Linux.",
     "language": null,
     "stargazers_count": 1,
     "html_url": "https://github.com/kkjjkamal123/MDView",
@@ -299,7 +299,7 @@ export const FALLBACK_REPOS = [
   },
   {
     "name": "Vox",
-    "description": "Hands-free, on-device voice control for macOS: \"Hey Vox\" wake word, streaming commands, Spotify/YouTube/Music, messages, timers, and an on-device LLM fallback. Swift, macOS 26+.",
+    "description": "ENTITY Voice (currently Vox): hands-free, on-device voice control for macOS. \"Hey Vox\" wake word, streaming commands, Spotify/YouTube/Music, messages, timers, and an on-device LLM fallback. Swift, macOS 26+.",
     "language": "Swift",
     "stargazers_count": 0,
     "html_url": "https://github.com/kkjjkamal123/Vox",
@@ -323,19 +323,7 @@ export const FALLBACK_REPOS = [
 // description on GitHub has fallen behind the project. Applied to live
 // and fallback data alike. Once the description on GitHub is updated,
 // delete the entry here.
-export const DESCRIPTION_OVERRIDES = {
-  // The app is ENTITY Chat; plain ENTITY is the brand. Repo names stay as they are.
-  'ENTITY---Arm-Create-AI-Optimization-Challenge':
-    'ENTITY Chat runs large language models "fully offline" on a phone and "Optimizes itself" to the device\'s Arm CPU.',
-  'ENTITY-WEB':
-    'Project site for ENTITY Chat - an optimized on-device LLM runtime for Arm Android phones. Animated explainers, live device leaderboard, evidence record.',
-  // Vox is being renamed ENTITY Voice; the repo keeps its old name for now.
-  Vox:
-    'ENTITY Voice (currently Vox): hands-free, on-device voice control for macOS. "Hey Vox" wake word, streaming commands, Spotify/YouTube/Music, messages, timers and an on-device LLM fallback.',
-  // GitHub still says "Windows and Linux"; MDView 1.2 added a native macOS app.
-  MDView:
-    'A fast, offline desktop Markdown reader with full LaTeX, Mermaid and GitHub-flavoured rendering. macOS, Windows and Linux.',
-}
+export const DESCRIPTION_OVERRIDES = {}
 
 // Repos that should never surface on the site, whatever the API returns.
 // The list is pulled live, so dropping something from FALLBACK_REPOS alone
