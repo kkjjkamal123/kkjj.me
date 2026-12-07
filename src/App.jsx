@@ -42,7 +42,7 @@ export default function App() {
         {animationsEnabled && <ScrollProgress />}
         <Navbar />
         <div className="page-clip">
-        <main id="main" tabIndex={-1} style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.6s ease' }}>
+        <main id="main" tabIndex={-1} className="reveal" style={{ '--reveal': loaded ? 1 : 0, transition: '--reveal 0.6s ease' }}>
           <Hero ready={loaded} />
           <About profile={profile} repos={repos} />
           <Entity />

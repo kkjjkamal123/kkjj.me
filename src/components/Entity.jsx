@@ -145,8 +145,9 @@ function AppIcon({ mark }) {
 function AppCard({ app, index, inView }) {
   return (
     <m.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      className="reveal"
+      initial={{ '--reveal': 0, y: 12 }}
+      animate={inView ? { '--reveal': 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay: 0.15 + index * 0.05, ease: [0.23, 1, 0.32, 1] }}
       style={{ '--span': app.span, '--span-md': app.spanMd }}
     >

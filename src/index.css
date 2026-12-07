@@ -209,6 +209,21 @@ html {
 
 /* The navbar is fixed and ~60px tall. Without this, a section landed by
    an anchor jump starts underneath it. */
+/* Entrance fades around glass panes. Chrome, Edge and Android blank a
+   pane's blur while any ancestor is below opacity 1 (the "backdrop root"
+   rule), so a card fading in inside a fading wrapper would pop to blurred
+   at the end. Wrappers marked .reveal animate --reveal instead, and it is
+   applied as opacity to the panes and the content beside them: never to
+   an element that contains a pane. Same look in every engine. */
+@property --reveal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+:where(.reveal > :not(:has(.glass)), .reveal :has(.glass) > :not(:has(.glass))) {
+  opacity: var(--reveal);
+}
+
 /* Seamless sections: every section sits on the page colour (a tinted
    section fading at its edges cost ~2x the dropped frames on CPU-rendered
    devices), the glows sit behind everything (Orbs.jsx, z-index -1) and
@@ -225,6 +240,8 @@ section[id],
 }
 
 body {
+  /* No grey flash on tap (iOS, Android); :active and focus rings still show. */
+  -webkit-tap-highlight-color: transparent;
   font-family: var(--body);
   background: var(--bg);
   color: var(--text);
@@ -655,6 +672,30 @@ body.reduce-motion *::after {
 
   [data-theme="light"] .glass {
     background: #ffffff;
+  }
+}
+
+/* OS setting "reduce transparency" (macOS) / "transparency effects" off
+   (Windows): solid panes, as on browsers without backdrop-filter. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-lines), var(--card);
+  }
+  [data-theme="light"] .glass {
+    background: #ffffff;
+  }
+}
+
+/* Windows high-contrast themes: the system colours take over, so the
+   decorative light and grid layers only add noise. */
+@media (forced-colors: active) {
+  .orb,
+  .hero-blueprint,
+  .blueprint-grid,
+  .star {
+    display: none;
   }
 }
 

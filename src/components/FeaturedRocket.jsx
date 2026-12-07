@@ -107,8 +107,9 @@ export default function FeaturedRocket() {
 
       <div style={{ maxWidth: '1150px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          className="reveal"
+          initial={{ '--reveal': 0, y: 20 }}
+          animate={inView ? { '--reveal': 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}
         >
@@ -174,8 +175,9 @@ export default function FeaturedRocket() {
 
             {/* CTAs */}
             <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              className="reveal"
+              initial={{ '--reveal': 0, y: 20 }}
+              animate={inView ? { '--reveal': 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.8 }}
               style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2.5rem' }}
             >
@@ -225,10 +227,10 @@ export default function FeaturedRocket() {
           </div>
 
           <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            initial={{ '--reveal': 0, y: 30 }}
+            animate={inView ? { '--reveal': 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="rocket-figure"
+            className="rocket-figure reveal"
           >
             <RocketBlueprint />
           </m.div>

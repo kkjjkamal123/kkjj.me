@@ -60,9 +60,11 @@ export default function Tilt({ children, max = 10, scale = 1.02, style, ...rest 
   return (
     <m.div
       ref={ref}
-      onMouseEnter={onEnter}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      // Pointer events, not mouse ones: a tap on a phone fires emulated mouse
+      // events with no leave, which would leave the effect stuck mid-pose.
+      onPointerEnter={(e) => e.pointerType !== 'touch' && onEnter()}
+      onPointerMove={(e) => e.pointerType !== 'touch' && onMove(e)}
+      onPointerLeave={onLeave}
       whileHover={{ scale }}
       style={{ rotateX, rotateY, transformPerspective: 800, ...style }}
       {...rest}

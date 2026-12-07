@@ -19,8 +19,9 @@ function Tile({ children, span, spanMd, rowSpan, delay = 0, inView, tilt = true,
 
   return (
     <m.div
-      initial={{ opacity: 0, y: 26 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      className="reveal"
+      initial={{ '--reveal': 0, y: 26 }}
+      animate={inView ? { '--reveal': 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
       style={{ '--span': span, '--span-md': spanMd ?? Math.min(span, 6), '--row-span': rowSpan ?? 1 }}
     >

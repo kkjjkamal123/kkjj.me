@@ -142,8 +142,8 @@ export default function Hero({ ready = true }) {
     <section
       ref={sectionRef}
       id="hero"
-      onMouseEnter={measure}
-      onMouseMove={onMove}
+      onPointerEnter={(e) => e.pointerType !== 'touch' && measure()}
+      onPointerMove={(e) => e.pointerType !== 'touch' && onMove(e)}
       style={{
         minHeight: '100svh',
         display: 'flex',
@@ -184,10 +184,10 @@ export default function Hero({ ready = true }) {
 
       {/* Metadata row — in flow, so it can never sit on the name */}
       <m.div
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : { opacity: 0 }}
+        initial={{ '--reveal': 0 }}
+        animate={ready ? { '--reveal': 1 } : { '--reveal': 0 }}
         transition={{ duration: 0.8, delay: 0.3 }}
-        className="hero-meta-row"
+        className="hero-meta-row reveal"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -309,10 +309,10 @@ export default function Hero({ ready = true }) {
         </m.p>
 
         <m.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          initial={{ '--reveal': 0, y: 16 }}
+          animate={ready ? { '--reveal': 1, y: 0 } : { '--reveal': 0, y: 16 }}
           transition={{ duration: 0.6, delay: 0.42 }}
-          className="hero-ctas"
+          className="hero-ctas reveal"
           style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', justifyContent: 'center', position: 'relative', zIndex: 1 }}
         >
           <Magnetic range={70} strength={0.35} data-cursor="View">
@@ -341,8 +341,9 @@ export default function Hero({ ready = true }) {
 
       {/* Data strip — glass tiles over the ambient field */}
       <m.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        className="reveal"
+        initial={{ '--reveal': 0, y: 24 }}
+        animate={ready ? { '--reveal': 1, y: 0 } : { '--reveal': 0, y: 24 }}
         transition={{ duration: 0.7, delay: 0.5 }}
         style={{
           display: 'grid',

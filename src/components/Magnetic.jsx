@@ -62,9 +62,11 @@ export default function Magnetic({ children, range = 60, strength = 0.4, as = 'd
   return (
     <div
       ref={ref}
-      onMouseEnter={onEnter}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      // Pointer events, not mouse ones: a tap on a phone fires emulated mouse
+      // events with no leave, which would leave the effect stuck mid-pose.
+      onPointerEnter={(e) => e.pointerType !== 'touch' && onEnter()}
+      onPointerMove={(e) => e.pointerType !== 'touch' && onMove(e)}
+      onPointerLeave={onLeave}
       style={{ display: 'inline-block' }}
       data-cursor={dataCursor}
     >

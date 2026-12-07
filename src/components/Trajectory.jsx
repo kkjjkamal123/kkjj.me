@@ -85,10 +85,10 @@ function LogRow({ item, index, inView, last, live }) {
   return (
     <m.div
       ref={rowRef}
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ '--reveal': 0, y: 24 }}
+      animate={inView ? { '--reveal': 1, y: 0 } : {}}
       transition={{ duration: 0.55, delay: 0.25 + index * 0.12 }}
-      className="traj-row"
+      className="traj-row reveal"
       style={{
         display: 'grid',
         gridTemplateColumns: 'minmax(90px, 140px) 24px minmax(0, 1fr)',

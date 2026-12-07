@@ -124,8 +124,9 @@ export default function Projects({ profile, repos, live }) {
 
         {/* GitHub stats band */}
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          className="reveal"
+          initial={{ '--reveal': 0, y: 20 }}
+          animate={inView ? { '--reveal': 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.25 }}
           style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(0.5rem, 1vw, 0.75rem)', marginBottom: '3.5rem' }}
         >
@@ -161,8 +162,9 @@ export default function Projects({ profile, repos, live }) {
         )}
 
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          className="reveal"
+          initial={{ '--reveal': 0, y: 20 }}
+          animate={inView ? { '--reveal': 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
           style={{ marginTop: '4.5rem' }}
         >
