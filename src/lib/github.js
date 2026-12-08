@@ -23,20 +23,30 @@ export const LANG_COLORS = {
   Swift: '#F05138',
 }
 
-// Real data (snapshot of the GitHub API, 5 Nov 2026; forks left out) — used as a fallback so the site
+// Real data (snapshot of the GitHub API, 8 Dec 2026; forks left out) — used as a fallback so the site
 // never looks empty if the live API is unreachable or rate-limited.
 export const FALLBACK_PROFILE = {
   login: GH_USER,
   name: 'Kamalesh VS',
   avatar_url: 'https://avatars.githubusercontent.com/u/76260512?v=4',
   html_url: GH_URL,
-  public_repos: 31,
-  followers: 22,
-  following: 22,
+  public_repos: 36,
+  followers: 26,
+  following: 23,
   created_at: '2020-12-19T17:19:37Z',
 }
 
 export const FALLBACK_REPOS = [
+  {
+    "name": "acuity",
+    "description": "Acuity by ENTITY: an eye exam for multimodal AI. Measures where vision models stop reading invoices, tables, forms and charts. Innodata AI Hackathon 2026, Track 2.",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kkjjkamal123/acuity",
+    "homepage": null,
+    "updated_at": "2026-12-05T18:02:22Z",
+    "fork": false
+  },
   {
     "name": "Agentic-OS",
     "description": "A macOS desktop OS for AI agents: describe a goal and Claude, GPT, Gemini, Ollama and CLI agents plan, build in parallel, cross-review, test and ship it. Electron + React, Obsidian Brain sync.",
@@ -69,12 +79,12 @@ export const FALLBACK_REPOS = [
   },
   {
     "name": "BRICS-HiTech-2026-Flying-Robotics",
-    "description": "BRICS Hi-Tech Future Skills 2026, Flying Robotics, Case 1: autonomous forest fire monitoring UAV",
+    "description": "Silver medal, Aerial Robotics, BRICS Hi-Tech 2026 (Team India). Case 1: autonomous forest-fire monitoring UAV.",
     "language": "Swift",
     "stargazers_count": 0,
     "html_url": "https://github.com/kkjjkamal123/BRICS-HiTech-2026-Flying-Robotics",
-    "homepage": null,
-    "updated_at": "2026-11-23T17:23:31Z",
+    "homepage": "https://kkjj.me",
+    "updated_at": "2026-11-30T15:23:48Z",
     "fork": false
   },
   {
@@ -114,7 +124,7 @@ export const FALLBACK_REPOS = [
     "stargazers_count": 1,
     "html_url": "https://github.com/kkjjkamal123/ENTITY---Arm-Create-AI-Optimization-Challenge",
     "homepage": "https://kkjjkamal123.github.io/ENTITY-WEB/",
-    "updated_at": "2026-08-20T07:51:04Z",
+    "updated_at": "2026-12-06T06:00:53Z",
     "fork": false
   },
   {
@@ -128,13 +138,23 @@ export const FALLBACK_REPOS = [
     "fork": false
   },
   {
+    "name": "ENTITY-Voice",
+    "description": "ENTITY Voice: hands-free, on-device voice control for macOS. \"Hey Vox\" wake word, streaming commands, Spotify/YouTube/Music, messages, timers, and an on-device LLM fallback. Swift, macOS 26+.",
+    "language": "Swift",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kkjjkamal123/ENTITY-Voice",
+    "homepage": null,
+    "updated_at": "2026-12-07T20:27:37Z",
+    "fork": false
+  },
+  {
     "name": "ENTITY-WEB",
     "description": "Project site for ENTITY Chat - an optimized on-device LLM runtime for Arm Android phones. Animated explainers, live device leaderboard, evidence record.",
     "language": "Astro",
     "stargazers_count": 0,
     "html_url": "https://github.com/kkjjkamal123/ENTITY-WEB",
     "homepage": "https://kkjjkamal123.github.io/ENTITY-WEB/",
-    "updated_at": "2026-11-12T12:12:17Z",
+    "updated_at": "2026-12-06T06:00:54Z",
     "fork": false
   },
   {
@@ -184,17 +204,7 @@ export const FALLBACK_REPOS = [
     "stargazers_count": 1,
     "html_url": "https://github.com/kkjjkamal123/MDView",
     "homepage": "",
-    "updated_at": "2026-10-29T08:09:13Z",
-    "fork": false
-  },
-  {
-    "name": "minidrone-dash",
-    "description": "Minidrone 2026 ground station: live telemetry dashboard, automatic flight recording and replay",
-    "language": "Python",
-    "stargazers_count": 0,
-    "html_url": "https://github.com/kkjjkamal123/minidrone-dash",
-    "homepage": null,
-    "updated_at": "2026-11-23T13:43:33Z",
+    "updated_at": "2026-12-06T06:00:56Z",
     "fork": false
   },
   {
@@ -205,6 +215,16 @@ export const FALLBACK_REPOS = [
     "html_url": "https://github.com/kkjjkamal123/minidrone_mine",
     "homepage": null,
     "updated_at": "2026-11-25T03:43:54Z",
+    "fork": false
+  },
+  {
+    "name": "minidrone-dash",
+    "description": "Ground station for the MathWorks Minidrone Competition India 2026 (1st place): live telemetry dashboard, automatic flight recording and replay.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/kkjjkamal123/minidrone-dash",
+    "homepage": "https://kkjj.me",
+    "updated_at": "2026-11-30T15:23:50Z",
     "fork": false
   },
   {
@@ -298,16 +318,6 @@ export const FALLBACK_REPOS = [
     "fork": false
   },
   {
-    "name": "Vox",
-    "description": "ENTITY Voice (currently Vox): hands-free, on-device voice control for macOS. \"Hey Vox\" wake word, streaming commands, Spotify/YouTube/Music, messages, timers, and an on-device LLM fallback. Swift, macOS 26+.",
-    "language": "Swift",
-    "stargazers_count": 0,
-    "html_url": "https://github.com/kkjjkamal123/Vox",
-    "homepage": null,
-    "updated_at": "2026-10-11T21:11:56Z",
-    "fork": false
-  },
-  {
     "name": "x-drifter",
     "description": null,
     "language": "C",
@@ -342,7 +352,8 @@ export const PINNED_REPOS = [
   'minidrone-dash',
   'ENTITY---Arm-Create-AI-Optimization-Challenge',
   'ENTITY-Shield',
-  'Vox',
+  'ENTITY-Voice',
+  'acuity',
   'Ultstat',
   'MDView',
 ]

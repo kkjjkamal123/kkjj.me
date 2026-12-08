@@ -74,6 +74,11 @@ describe('fallback data', () => {
     expect(FALLBACK_PROFILE.public_repos).toBeGreaterThan(0)
   })
 
+  it('contains every pinned repo, so a rename on GitHub is caught', () => {
+    const names = new Set(FALLBACK_REPOS.map((r) => r.name))
+    for (const name of PINNED_REPOS) expect(names.has(name), name).toBe(true)
+  })
+
   it('totals stars over visible repos only', () => {
     expect(totalStars([repo('a', { stargazers_count: 2 }), repo('b', { stargazers_count: 5, fork: true })])).toBe(2)
   })

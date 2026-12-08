@@ -22,7 +22,7 @@ const LOG = [
   {
     year: '2025',
     title: 'ENTITY',
-    detail: 'Started ENTITY, my brand and the name of the team I lead. The apps: ENTITY Chat, an on-device LLM runtime for Arm Android phones (47% faster token generation than Arm’s reference app, fix merged into llama.cpp); ENTITY Bench, its benchmark app; ENTITY Shield, on-device phishing and scam detection; ENTITY Voice (now Vox), voice control for macOS; and Acuity, which tests where vision models stop reading documents.',
+    detail: 'Started ENTITY, my brand and the name of the team I lead. The apps: ENTITY Chat, an on-device LLM runtime for Arm Android phones (47% faster token generation than Arm’s reference app, fix merged into llama.cpp); ENTITY Bench, its benchmark app; ENTITY Shield, on-device phishing and scam detection; ENTITY Voice, hands-free voice control for macOS; and Acuity, which tests where vision models stop reading documents.',
   },
   {
     year: '2025',

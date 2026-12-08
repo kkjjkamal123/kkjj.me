@@ -34,11 +34,11 @@ const APPS = [
   },
   {
     name: 'ENTITY Voice',
-    meta: 'macOS',
+    meta: 'macOS · v1.3',
     mark: 'voice',
-    blurb: 'Hands-free, on-device voice control for the Mac.',
-    proof: 'Shipping as Vox while it’s renamed',
-    href: 'https://github.com/kkjjkamal123/Vox',
+    blurb: 'Hands-free voice control for the Mac. Commands start while you’re still speaking.',
+    proof: 'Speech and LLM run on-device · 134 test cases',
+    href: 'https://github.com/kkjjkamal123/ENTITY-Voice',
     span: 4, spanMd: 3,
   },
   {
