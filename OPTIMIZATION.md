@@ -23,7 +23,7 @@ This document outlines the performance optimizations applied to the `kkjj.me` po
 **The Fix**: Framer Motion's `useScroll` combined with `useSpring` handles the math outside the React render cycle, and binding it directly to `scaleX` (a transform property) means the progress bar animates exclusively on the compositor thread without triggering layout repaints.
 
 ## 4. Animation Throttling & Visibility
-- Complex text animations like `ScrambleText` and `SplitReveal` are guarded by Intersection Observers (`useInView`).
+- Complex text animations like `SplitReveal` are guarded by Intersection Observers (`useInView`).
 - They only mount/animate when actually visible on the screen (`inView` flag), drastically reducing the idle CPU load.
 - Avoided `once: false` on sections where heavy layout recalculations occur on mount, preventing constant layout shifts on scrolling.
 
@@ -60,8 +60,8 @@ local production build in headless Chromium at 1440×900: LCP 2.7 s → 2.0 s on
 for 30 days. The default would make the browser revalidate every file on every visit.
 
 **Bundle.** About 49 kB gzipped for the app, 45 kB for React (a separate long-cached chunk) and 22 kB for
-the Framer Motion features, loaded in parallel through `LazyMotion`. Unused components (`ParticleWave`,
-`ShapeParticles`, `ScrambleText`, `Figure`) aren't imported, so they're tree-shaken out.
+the Framer Motion features, loaded in parallel through `LazyMotion`. The unused components (`ParticleWave`,
+`ShapeParticles`, `ScrambleText`, `Figure`) were deleted in December 2026.
 
 **Contribution graph.** The third-party PNG became a native CSS-grid heatmap. Its data is fetched only
 when the section is within 600 px of the viewport, and it's cached for the session.

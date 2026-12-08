@@ -48,7 +48,7 @@ export default function App() {
           <Entity />
           <Trajectory />
           <FeaturedRocket />
-          <Projects profile={profile} repos={repos} live={live} />
+          <Projects repos={repos} live={live} />
           <Skills />
           <Contact />
         </main>

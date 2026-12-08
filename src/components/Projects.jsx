@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react'
 import { m, useInView } from 'framer-motion'
-import { GH_URL, GH_USER, LANG_COLORS, totalStars } from '../lib/github'
+import { GH_URL, GH_USER, LANG_COLORS } from '../lib/github'
 import SplitReveal from './SplitReveal'
-import Counter from './Counter'
 import Orbs from './Orbs'
 import ContributionGraph from './ContributionGraph'
 import { usePauseOffscreen } from '../lib/scroll'
@@ -28,7 +27,8 @@ function prettyName(name) {
 
 function RepoRow({ repo, index, inView }) {
   const color = LANG_COLORS[repo.language] || 'var(--accent)'
-  const demo = repo.homepage && repo.homepage.startsWith('http') ? repo.homepage : null
+  // A homepage pointing back at this site isn't a demo.
+  const demo = /^https?:\/\//.test(repo.homepage) && !/^https?:\/\/kkjj\.me\/?$/.test(repo.homepage) ? repo.homepage : null
   return (
     <m.a
       href={demo || repo.html_url}
@@ -71,25 +71,13 @@ function RepoRow({ repo, index, inView }) {
   )
 }
 
-function Stat({ value, label, inView }) {
-  return (
-    <div className="glass glass-sm glass-hover gh-stat-cell" style={{ flex: '1 1 140px', padding: 'clamp(1.1rem, 2.5vw, 1.6rem) clamp(1rem, 2.5vw, 1.75rem)' }}>
-      <div className="mega" style={{ fontSize: 'clamp(1.7rem, 4vw, 2.6rem)', color: 'var(--accent)' }}>
-        <Counter value={value} inView={inView} />
-      </div>
-      <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', color: 'var(--text-muted)', textTransform: 'uppercase', marginTop: '0.3rem', fontFamily: 'var(--mono)' }}>{label}</div>
-    </div>
-  )
-}
-
-export default function Projects({ profile, repos, live }) {
+export default function Projects({ repos, live }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.15 })
   usePauseOffscreen(ref)
   const [showAll, setShowAll] = useState(false)
 
   const visible = showAll ? repos : repos.slice(0, 6)
-  const stars = totalStars(repos)
 
   return (
     <section id="projects" ref={ref} className="cv-auto" style={{ padding: 'clamp(5rem, 10vw, 10rem) clamp(1.25rem, 5vw, 6rem)', position: 'relative', overflowX: 'clip' }}>
@@ -117,24 +105,10 @@ export default function Projects({ profile, repos, live }) {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.2 }}
-          style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '3rem', maxWidth: '520px' }}
+          style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '3.5rem', maxWidth: '520px' }}
         >
           {live ? 'Pulled live from' : 'From'} <a href={GH_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>@{GH_USER}</a> — embedded systems, computer vision &amp; AI that survive contact with reality.
         </m.p>
-
-        {/* GitHub stats band */}
-        <m.div
-          className="reveal"
-          initial={{ '--reveal': 0, y: 20 }}
-          animate={inView ? { '--reveal': 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(0.5rem, 1vw, 0.75rem)', marginBottom: '3.5rem' }}
-        >
-          <Stat value={profile.public_repos} label="Repositories" inView={inView} />
-          <Stat value={stars} label="Stars Earned" inView={inView} />
-          <Stat value={profile.followers} label="Followers" inView={inView} />
-          <Stat value={new Date().getFullYear() - new Date(profile.created_at).getFullYear()} label="Years on GitHub" inView={inView} />
-        </m.div>
 
         {/* Project index */}
         <div style={{ borderTop: '1px solid var(--border)' }}>
@@ -176,7 +150,6 @@ export default function Projects({ profile, repos, live }) {
         @media (max-width: 640px) {
           .proj-row { grid-template-columns: 2rem minmax(0,1fr) auto; }
           .proj-row .proj-lang, .proj-row .proj-stars { display: none !important; }
-          .gh-stat-cell:nth-child(even) { border-right: none !important; }
         }
       `}</style>
     </section>

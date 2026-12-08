@@ -78,16 +78,18 @@ mysite/
 │   ├── lib/
 │   │   ├── github.js              # live GitHub hook, fallback snapshot, ranking, description overrides
 │   │   ├── scroll.js              # scrollToId, parallax, pause-offscreen helpers
+│   │   ├── entity-marks.js        # ENTITY pixel marks traced from the app repos
 │   │   ├── storage.js             # localStorage/sessionStorage that never throws
 │   │   └── motion-features.js     # Framer Motion features, lazy-loaded
 │   ├── components/
 │   │   ├── Navbar.jsx             # pill nav, scroll-spy, theme/animation toggles, mobile menu
 │   │   ├── Hero.jsx               # name, tagline, CTAs, stats strip, role marquee
 │   │   ├── About.jsx              # bio + bento grid of live stats
+│   │   ├── Entity.jsx             # ENTITY brand: pixel wordmark + app cards (APPS array)
 │   │   ├── Trajectory.jsx         # timeline (LOG array)
 │   │   ├── FeaturedRocket.jsx     # rocket spotlight (PROJECT object)
 │   │   ├── RocketBlueprint.jsx    # animated rocket line drawing
-│   │   ├── Projects.jsx           # repo index + GitHub stats
+│   │   ├── Projects.jsx           # repo index
 │   │   ├── ContributionGraph.jsx  # contribution heatmap
 │   │   ├── Skills.jsx             # skill marquees (categories array)
 │   │   ├── Contact.jsx            # email CTA + social links
@@ -107,9 +109,6 @@ mysite/
 ├── DEPLOY.md                      # deployment guide
 └── PUSH.txt                       # how to push a new version
 ```
-
-`Figure.jsx`, `ScrambleText.jsx`, `ParticleWave.jsx` and `ShapeParticles.jsx` are kept for later use but
-aren't imported, so they don't end up in the bundle.
 
 ---
 
