@@ -45,10 +45,3 @@ ALTERNATIVE - Vercel
 ------------------------------------------------------------
 Import the repo at https://vercel.com/new. It picks up vercel.json (build
 command, output folder, security and cache headers). See DEPLOY.md.
-
-------------------------------------------------------------
-OPTIONAL - after pushing
-------------------------------------------------------------
-- Update MDView's description on GitHub to mention macOS. The site
-  overrides it for now (DESCRIPTION_OVERRIDES in src/lib/github.js).
-  Delete the override once GitHub is fixed.

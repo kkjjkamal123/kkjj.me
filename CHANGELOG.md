@@ -2,6 +2,27 @@
 
 All notable changes to kkjj.me. Versions follow `package.json`.
 
+## [Unreleased] - 2026-12-08
+
+### Changed
+- `Vox` is now `ENTITY-Voice` on GitHub. Links, pinned repos, the fallback snapshot, About, Trajectory, the
+  ENTITY section and `llms.txt` use the new name, and the "(now Vox, being renamed)" wording is gone. The
+  ENTITY Voice card shows v1.3 and figures from its README.
+- Acuity is pinned with the other ENTITY apps.
+- Fallback GitHub snapshot refreshed (8 Dec 2026): Acuity, ENTITY-Voice, new descriptions, counts.
+- BRICS write-up and `llms.txt` give the competition days, 9–13 November 2026 (7–15 was the trip).
+- The repository stats band in Projects is gone: it repeated the repo, star and year counts already in About.
+
+### Fixed
+- Missing spaces in the About bio ("app,ENTITY Shield", "andENTITY Voice").
+- A repo whose GitHub homepage is kkjj.me itself linked back to this page instead of to the repo.
+
+### Removed
+- Unused `Figure`, `ParticleWave` and `ScrambleText` components.
+
+### Tests
+- The fallback snapshot must contain every pinned repo, so a rename on GitHub fails the tests.
+
 ## [1.0.0] - 2026-11-06
 
 First versioned release (`package.json` was at `0.0.0`).
